@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://synous.be/</loc>
-    <lastmod>2025-04-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://synous.be/</loc></url>
+  <url><loc>https://synous.be/creation-site-web/</loc></url>
+  <url><loc>https://synous.be/automatisation-ia/</loc></url>
+  <url><loc>https://synous.be/cloud/</loc></url>
+  <url><loc>https://synous.be/a-propos/</loc></url>
+  <url><loc>https://synous.be/contact/</loc></url>
+  <url><loc>https://synous.be/mentions-legales.html</loc></url>
 </urlset>

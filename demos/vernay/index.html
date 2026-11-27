@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VERNAY · Cabinet d'architecture d'intérieur — Paris, Genève</title>
+<meta name="description" content="VERNAY conçoit des intérieurs résidentiels et d'accueil pour une clientèle exigeante. Cabinet d'architecture d'intérieur fondé à Paris en 2008. Études, maîtrise d'œuvre et aménagement sur-mesure." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="vernay.css?v=27" />
+
+<!-- Skip-splash : le splash réapparaît à chaque rechargement de l'URL nue.
+     Seul un hash dans l'URL (ex. arrivée depuis Réalisations via #hero ou
+     #contact) bypass le splash, sinon l'utilisateur ne pourrait pas
+     atterrir sur une section précise sans repasser par le rideau. -->
+<script>
+  (function () {
+    try {
+      var hasHash = window.location.hash && window.location.hash.length > 1;
+      if (hasHash) document.documentElement.classList.add("skip-splash");
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<!-- ============================================================
+     SPLASH — État 1 : composition en deux moitiés
+     ============================================================ -->
+<div class="splash" id="splash" style="--splash-ms: 1100ms;">
+  <div class="splash-halves">
+    <div class="splash-half left"></div>
+    <div class="splash-half right" style="--splash-bg: url('public/page-de-presentation.webp');">
+      <div class="splash-backdrop"></div>
+      <div class="splash-image"></div>
+    </div>
+  </div>
+  <div class="splash-grain"></div>
+
+  <div class="splash-content">
+    <div class="splash-eyebrow">Cabinet · Maison de création</div>
+    <h1 class="splash-title">VER<span class="accent">N</span>AY</h1>
+    <p class="splash-tag">
+      L'architecture intérieure du silence — pierre, lumière, mesure.
+      Une signature pour les lieux qui durent.
+    </p>
+    <button class="splash-enter magnetic" id="splash-enter">
+      <span class="enter-text">Entrer</span>
+      <span class="arrow"></span>
+    </button>
+  </div>
+
+</div>
+
+<!-- ============================================================
+     SITE — État 2
+     ============================================================ -->
+<header class="site-header on-dark" id="site-header">
+  <a href="#hero" class="brand-mark">
+    <span class="name">VERNAY</span>
+    <span class="sub">— Cabinet</span>
+  </a>
+  <nav class="site-nav">
+    <a href="#agence">L'agence</a>
+    <a href="#services">Services</a>
+    <a href="#processus">Méthode</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <a href="realisations.html" class="nav-realisations magnetic">
+      <span>Réalisations</span>
+      <span class="arrow"></span>
+    </a>
+    <a href="#contact" class="header-cta magnetic">
+      Prendre rendez-vous
+      <span class="cta-line"></span>
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-slides" id="hero-slides">
+    <div class="hero-slide active" style="background-image: url('public/salon-de-villa-avec-sol-en-pierre.webp');"
+         data-name="Villa Le Cèdre" data-loc="Cap d'Antibes — FR" data-year="Printemps 2024"></div>
+    <div class="hero-slide" style="background-image: url('public/bureau-avec-bibliotheque-en-noyer.webp');"
+         data-name="Maison Verlaine" data-loc="Lyon — FR" data-year="Hiver 2023"></div>
+    <div class="hero-slide" style="background-image: url('public/patio-greco-romain.webp');"
+         data-name="Villa Nemausa" data-loc="Nîmes — FR" data-year="Été 2024"></div>
+    <div class="hero-slide" style="background-image: url('public/terrasse-en-bois-provence.webp');"
+         data-name="Domaine de Bessac" data-loc="Provence — FR" data-year="Automne 2023"></div>
+    <div class="hero-slide" style="background-image: url('public/salle-de-bain.webp');"
+         data-name="Suite Albâtre" data-loc="Monaco — MC" data-year="Printemps 2025"></div>
+    <div class="hero-slide" style="background-image: url('public/lobby-hotel-bronze.webp');"
+         data-name="Hôtel Astoria" data-loc="Paris VIIIᵉ — FR" data-year="Hiver 2024"></div>
+    <div class="hero-slide" style="background-image: url('public/restaurant-auberge-champetre.webp');"
+         data-name="Mas de la Forge" data-loc="Luberon — FR" data-year="Automne 2024"></div>
+    <div class="hero-slide" style="background-image: url('public/boutique-cigarette-electronique.webp');"
+         data-name="Maison Nyx" data-loc="Saint-Tropez — FR" data-year="Été 2023"></div>
+    <div class="hero-slide" style="background-image: url('public/boutique-vetements-streetwear.webp');"
+         data-name="DISTRICT" data-loc="Paris XIᵉ — FR" data-year="Printemps 2025"></div>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      Maison de création — fondée en 2008
+    </div>
+    <h1 class="hero-title text-reveal">
+      L'architecture<br />
+      du <span class="em">silence.</span>
+    </h1>
+    <p class="hero-tag">
+      VERNAY conçoit des intérieurs résidentiels et d'accueil pour une clientèle
+      qui place la justesse au-dessus de l'effet. Pierre, lumière, mesure.
+    </p>
+    <a href="realisations.html" class="hero-cta magnetic">
+      <span>Découvrir nos réalisations</span>
+      <span class="arrow"></span>
+    </a>
+  </div>
+
+  <div class="hero-meta">
+    <div class="group">
+      <div class="label">Sélection en cours</div>
+      <div class="val" id="meta-name">Villa Le Cèdre</div>
+    </div>
+    <div class="group">
+      <div class="label">Localisation</div>
+      <div class="val" id="meta-loc">Cap d'Antibes — FR</div>
+    </div>
+    <div class="group">
+      <div class="label">Livraison</div>
+      <div class="val" id="meta-year">Printemps 2024</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Découvrir</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- L'AGENCE (manifeste + duo fusionnés) -->
+<section class="agence reveal" id="agence">
+  <div class="agence-quote-block">
+    <div class="manifesto-eyebrow">
+      <span class="mono olivine-deep">— I · L'Agence</span>
+    </div>
+    <h2 class="manifesto-quote text-reveal">
+      Nous croyons aux <span class="em">lieux qui se taisent</span>,<br />
+      à la matière qui prend la lumière sans la chercher,<br />
+      à la juste mesure plutôt qu'au geste.
+    </h2>
+    <div class="manifesto-rule"></div>
+  </div>
+
+  <div class="about-inner agence-detail">
+    <div class="about-photo image-reveal">
+      <div class="bg" style="background-image: url('public/portrait-camille-vernay-antoine-roux.webp');"></div>
+    </div>
+    <div class="about-body">
+      <h3 class="agence-subtitle text-reveal">
+        Un cabinet<br />à <span class="em">deux voix.</span>
+      </h3>
+      <p>
+        Camille Vernay et Antoine Roux fondent le cabinet en 2008 après dix années
+        passées en agences parisiennes — chez Pierre Yovanovitch pour l'une, chez
+        Joseph Dirand pour l'autre. Le duo défend une vision rare dans le métier :
+        celle d'une architecture intérieure qui se met au service de ses commanditaires,
+        non l'inverse.
+      </p>
+      <p>
+        L'équipe compte aujourd'hui douze personnes — architectes, ensembliers,
+        chef de projet chantier. Tous les projets sont co-signés par Camille et
+        Antoine, qui suivent chaque dossier de la première rencontre à la livraison.
+      </p>
+
+      <div class="about-stats">
+        <div class="stat"><span class="n">17</span><span class="l">Années d'exercice</span></div>
+        <div class="stat"><span class="n">62</span><span class="l">Projets livrés</span></div>
+        <div class="stat"><span class="n">12</span><span class="l">Architectes &amp; ensembliers</span></div>
+      </div>
+
+      <div class="about-affiliations">
+        <span>UNSFA</span>
+        <span>CFAI</span>
+        <span>Ordre des architectes</span>
+        <span>AD 100 — 2023</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services reveal" id="services">
+  <div class="services-grid">
+    <div>
+      <div class="section-num"><span>II</span><span class="bar"></span><span>Services</span></div>
+      <h2 class="section-title light text-reveal">Quatre<br />gestes <span class="em">justes.</span></h2>
+      <p class="section-aside light services-aside">
+        Le cabinet intervient en mission complète ou ponctuelle.
+        Chaque service peut être contracté seul ou en bouquet.
+      </p>
+    </div>
+    <div class="services-list">
+      <div class="service-row">
+        <div class="service-num">01</div>
+        <div class="service-body">
+          <h3>Conception d'espaces</h3>
+          <p>Réécriture complète des volumes : circulation, lumière, perspectives. Plans techniques, modélisations 3D et perspectives d'ambiance livrés en phase esquisse.</p>
+        </div>
+        <div class="service-tags"><span>— Plans</span><span>— 3D</span><span>— Perspectives</span></div>
+      </div>
+      <div class="service-row">
+        <div class="service-num">02</div>
+        <div class="service-body">
+          <h3>Maîtrise d'œuvre</h3>
+          <p>Coordination des corps de métier, suivi de chantier hebdomadaire, contrôle qualité à chaque étape. Le cabinet est votre interlocuteur unique jusqu'à la livraison.</p>
+        </div>
+        <div class="service-tags"><span>— Chantier</span><span>— Coordination</span><span>— Livraison</span></div>
+      </div>
+      <div class="service-row">
+        <div class="service-num">03</div>
+        <div class="service-body">
+          <h3>Aménagement sur-mesure</h3>
+          <p>Dessin et fabrication de mobilier ad hoc avec nos ateliers partenaires en Île-de-France et à Florence. Tissus, essences de bois, finitions métalliques sélectionnés à la main.</p>
+        </div>
+        <div class="service-tags"><span>— Mobilier</span><span>— Ébénisterie</span><span>— Tapisserie</span></div>
+      </div>
+      <div class="service-row">
+        <div class="service-num">04</div>
+        <div class="service-body">
+          <h3>Conseil en décoration</h3>
+          <p>Direction artistique d'ambiance pour résidences habitées : arts de la table, œuvres d'art, éclairage scénographique. Intervention ponctuelle ou en accompagnement long.</p>
+        </div>
+        <div class="service-tags"><span>— Direction artistique</span><span>— Sourcing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSUS -->
+<section class="process reveal" id="processus">
+  <div class="section-head">
+    <div>
+      <div class="section-num"><span>III</span><span class="bar"></span><span>Méthode</span></div>
+      <h2 class="section-title text-reveal">Cinq étapes,<br /><span class="em">une seule</span> direction.</h2>
+    </div>
+    <p class="section-aside">
+      La méthode VERNAY est volontairement lente. Nous prenons rarement plus
+      de quinze projets en parallèle pour garantir une attention constante.
+    </p>
+  </div>
+
+  <div class="process-rail">
+    <div class="process-steps">
+      <div class="process-step">
+        <span class="num">01</span>
+        <h4>Première rencontre</h4>
+        <p>Un échange confidentiel sur votre lieu, vos usages, vos désirs. Sans engagement.</p>
+        <span class="duration">— 2 h · Sur place</span>
+      </div>
+      <div class="process-step">
+        <span class="num">02</span>
+        <h4>Esquisse &amp; dialogue</h4>
+        <p>Trois directions d'ambiance présentées, défendues, discutées. Vous choisissez la voie.</p>
+        <span class="duration">— 3 à 4 semaines</span>
+      </div>
+      <div class="process-step">
+        <span class="num">03</span>
+        <h4>Plans &amp; matières</h4>
+        <p>Plans techniques, prescriptions, échantillonnage matières. Devis détaillés des corps d'état.</p>
+        <span class="duration">— 6 à 8 semaines</span>
+      </div>
+      <div class="process-step">
+        <span class="num">04</span>
+        <h4>Chantier</h4>
+        <p>Direction de chantier, visites hebdomadaires, comptes rendus, contrôle des finitions.</p>
+        <span class="duration">— 4 à 9 mois</span>
+      </div>
+      <div class="process-step">
+        <span class="num">05</span>
+        <h4>Livraison</h4>
+        <p>Réception, installation, mise en lumière. Un dossier d'entretien personnalisé vous est remis.</p>
+        <span class="duration">— 1 journée</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="testimonials reveal" id="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-head">
+      <div>
+        <div class="section-num olivine"><span>IV</span><span class="bar"></span><span>Paroles</span></div>
+        <h2 class="section-title light text-reveal">Ce que disent<br />les <span class="em">commanditaires.</span></h2>
+      </div>
+      <p class="section-aside light">
+        Trois extraits choisis parmi les retours reçus à un an de la livraison.
+        L'intégralité des témoignages est disponible sur demande.
+      </p>
+    </div>
+
+    <div class="testi-stage">
+      <div class="testi-quote-mark">&ldquo;</div>
+      <div class="testi-slides" id="testi-slides">
+        <div class="testi-slide active">
+          <p class="testi-text">
+            Nous cherchions un cabinet capable d'<span class="em">écouter sans imposer</span>. VERNAY a redessiné notre villa avec une justesse rare — chaque pièce respire désormais.
+          </p>
+          <div class="testi-attr">
+            <div><span class="label">Commanditaire</span><span class="val">Hélène C.</span></div>
+            <div><span class="label">Projet</span><span class="val">Villa familiale · Saint-Jean-Cap-Ferrat</span></div>
+          </div>
+        </div>
+        <div class="testi-slide">
+          <p class="testi-text">
+            Le suivi de chantier a été d'une <span class="em">précision chirurgicale</span>. Les délais, le budget, la qualité d'exécution : tout a été tenu à la lettre.
+          </p>
+          <div class="testi-attr">
+            <div><span class="label">Commanditaire</span><span class="val">Marc D.</span></div>
+            <div><span class="label">Projet</span><span class="val">Hôtel boutique · Paris VIIIᵉ</span></div>
+          </div>
+        </div>
+        <div class="testi-slide">
+          <p class="testi-text">
+            Ce qui frappe c'est la <span class="em">retenue</span>. Rien n'est jamais de trop, rien ne manque. Trois ans plus tard, la maison ne vieillit pas — elle s'installe.
+          </p>
+          <div class="testi-attr">
+            <div><span class="label">Commanditaire</span><span class="val">Famille R.</span></div>
+            <div><span class="label">Projet</span><span class="val">Domaine viticole · Aix-en-Provence</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-nav">
+      <div class="testi-dots" id="testi-dots">
+        <button class="active" data-idx="0" aria-label="Témoignage 1"></button>
+        <button data-idx="1" aria-label="Témoignage 2"></button>
+        <button data-idx="2" aria-label="Témoignage 3"></button>
+      </div>
+      <div class="testi-arrows">
+        <button id="testi-prev" aria-label="Précédent">&larr;</button>
+        <button id="testi-next" aria-label="Suivant">&rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESSE -->
+<section class="press reveal" id="press">
+  <div class="press-inner">
+    <span class="press-label">— Cités dans</span>
+    <div class="press-logos">
+      <span class="press-logo caps">AD MAGAZINE</span>
+      <span class="press-logo italic">Milk Decoration</span>
+      <span class="press-logo caps">IDEAT</span>
+      <span class="press-logo italic">Côté Maison</span>
+      <span class="press-logo caps">ELLE DÉCO</span>
+      <span class="press-logo italic">Connaissance des Arts</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + FOOTER -->
+<section class="contact reveal" id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="section-num olivine"><span>V</span><span class="bar"></span><span>Contact</span></div>
+      <h2 class="text-reveal">Parlons<br /><span class="em">de votre lieu.</span></h2>
+      <p class="contact-intro">
+        La première rencontre se tient sur place, sans engagement.
+        Nous y consacrons deux heures pour comprendre votre demande
+        avant toute esquisse.
+      </p>
+
+      <div class="contact-coords">
+        <div class="group">
+          <div class="l">Studio Paris</div>
+          <div class="v">14, rue de Sévigné<br />75004 Paris</div>
+        </div>
+        <div class="group">
+          <div class="l">Studio Genève</div>
+          <div class="v">5, quai du Mont-Blanc<br />1201 Genève</div>
+        </div>
+        <div class="group">
+          <div class="l">Téléphone</div>
+          <div class="v mono">+33 (0)1 42 78 14 22</div>
+        </div>
+        <div class="group">
+          <div class="l">Courriel</div>
+          <div class="v mono">cabinet@vernay.paris</div>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" id="contact-form" novalidate>
+      <div class="form-row">
+        <label>Nom · Prénom</label>
+        <input type="text" placeholder="Votre nom complet" required />
+      </div>
+      <div class="form-row">
+        <label>Adresse électronique</label>
+        <input type="email" placeholder="nom@domaine.com" required />
+      </div>
+      <div class="form-row no-border">
+        <label>Nature du projet</label>
+        <div class="form-radios" id="form-radios">
+          <button type="button" class="form-radio active" data-type="Résidentiel">Résidentiel</button>
+          <button type="button" class="form-radio" data-type="Hôtellerie">Hôtellerie</button>
+          <button type="button" class="form-radio" data-type="Tertiaire">Tertiaire</button>
+          <button type="button" class="form-radio" data-type="Conseil ponctuel">Conseil ponctuel</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Le lieu, en quelques lignes</label>
+        <textarea placeholder="Adresse, surface, état actuel, calendrier souhaité…" rows="3"></textarea>
+      </div>
+      <button type="submit" class="contact-submit magnetic">
+        <span id="submit-label">Envoyer la demande</span>
+        <span class="arrow"></span>
+      </button>
+    </form>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">VERNAY</div>
+        <div class="footer-tag">Cabinet d'architecture d'intérieur · depuis 2008</div>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Pinterest">PIN</a>
+          <a href="#" aria-label="LinkedIn">IN</a>
+          <a href="#" aria-label="Journal">JR</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Cabinet</h5>
+        <ul>
+          <li><a href="#agence">L'Agence</a></li>
+          <li><a href="#agence">L'équipe</a></li>
+          <li><a href="#">Carrières</a></li>
+          <li><a href="#press">Presse</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Œuvre</h5>
+        <ul>
+          <li><a href="realisations.html">Réalisations</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#processus">Méthode</a></li>
+          <li><a href="#">Journal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Pratique</h5>
+        <ul>
+          <li><a href="#contact">Prendre rendez-vous</a></li>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+          <li><a href="#">Gestion des cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© MMXXVI · VERNAY S.A.R.L. — Tous droits réservés</span>
+      <div class="links">
+        <a href="#">Mentions légales</a>
+        <a href="#">Confidentialité</a>
+        <a href="#">RGPD</a>
+      </div>
+    </div>
+  </footer>
+</section>
+
+<script src="vernay.js?v=27"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_1" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1408 768">
+  <defs>
+    <style>
+      .cls-1 {
+        filter: url(#drop-shadow-1);
+        opacity: .57;
+      }
+
+      .cls-2 {
+        fill: none;
+      }
+
+      .cls-3 {
+        fill: url(#Dégradé_sans_nom_35);
+      }
+
+      .cls-4 {
+        fill: url(#Dégradé_sans_nom_36);
+      }
+    </style>
+    <filter id="drop-shadow-1" x="437" y="273" width="390" height="270" filterUnits="userSpaceOnUse">
+      <feOffset dx="12" dy="12"/>
+      <feGaussianBlur result="blur" stdDeviation="10"/>
+      <feFlood flood-color="#000" flood-opacity="1"/>
+      <feComposite in2="blur" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <linearGradient id="Dégradé_sans_nom_36" data-name="Dégradé sans nom 36" x1="750.11" y1="323.76" x2="750.11" y2="399.44" gradientUnits="userSpaceOnUse">
+      <stop offset=".16" stop-color="#320090"/>
+      <stop offset=".54" stop-color="#320090"/>
+      <stop offset=".58" stop-color="#370692"/>
+      <stop offset=".63" stop-color="#46199b"/>
+      <stop offset=".69" stop-color="#5f38a8"/>
+      <stop offset=".75" stop-color="#8263bb"/>
+      <stop offset=".82" stop-color="#ae9bd3"/>
+      <stop offset=".9" stop-color="#e4ddf0"/>
+      <stop offset=".94" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="Dégradé_sans_nom_35" data-name="Dégradé sans nom 35" x1="619.76" y1="291.04" x2="619.76" y2="500.66" gradientUnits="userSpaceOnUse">
+      <stop offset=".11" stop-color="#000"/>
+      <stop offset=".16" stop-color="#030009"/>
+      <stop offset=".23" stop-color="#0b0022"/>
+      <stop offset=".32" stop-color="#19004a"/>
+      <stop offset=".43" stop-color="#2d0082"/>
+      <stop offset=".46" stop-color="#320090"/>
+      <stop offset=".5" stop-color="#370692"/>
+      <stop offset=".56" stop-color="#46199b"/>
+      <stop offset=".63" stop-color="#5f38a8"/>
+      <stop offset=".71" stop-color="#8263bb"/>
+      <stop offset=".8" stop-color="#ae9bd3"/>
+      <stop offset=".89" stop-color="#e4ddf0"/>
+      <stop offset=".93" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <g id="S2" class="cls-1">
+    <g>
+      <polygon class="cls-4" points="783.55 360.13 783.55 361.01 716.68 399.44 716.68 323.76 783.55 360.13"/>
+      <polygon class="cls-2" points="783.55 360.13 783.55 361.01 716.68 399.44 716.68 323.76 783.55 360.13"/>
+    </g>
+    <g>
+      <polygon class="cls-3" points="784.01 437.71 674.47 500.66 456.01 378.86 455.51 315.04 488.78 291.04 522.05 315.04 523.18 315.02 523.38 340.13 673.88 424.04 716.68 399.44 783.55 361.01 783.55 437.09 784.01 437.71"/>
+      <polygon class="cls-2" points="784.01 437.71 674.47 500.66 456.01 378.86 455.51 315.04 488.78 291.04 522.05 315.04 523.18 315.02 523.38 340.13 673.88 424.04 716.68 399.44 783.55 361.01 783.55 437.09 784.01 437.71"/>
+    </g>
+  </g>
+</svg>

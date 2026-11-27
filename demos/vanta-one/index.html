@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VANTA ONE — Montre connectée de luxe. Titanium · Saphir · Intelligence embarquée.">
+  <title>VANTA ONE — Montre Connectée de Luxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Reset ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip; /* clip ≠ hidden : ne crée pas de scroll container, sticky préservé */
+    }
+    body {
+      background: #09090F;
+      color: #fff;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Grain cinématique */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+      opacity: 0.022;
+      pointer-events: none;
+      z-index: 9990;
+    }
+
+    /* ─── Loader ──────────────────────────────────────────────── */
+    #loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #09090F;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2.2rem;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+    #loader.hidden {
+      opacity: 0; visibility: hidden; pointer-events: none;
+    }
+    .loader-brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: 0.7em;
+      text-indent: 0.7em;
+      color: #fff;
+    }
+    .loader-hint {
+      font-size: 0.58rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.22);
+      font-weight: 300;
+      margin-top: -1.2rem;
+    }
+    .loader-bar-track {
+      width: min(380px, 65vw);
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+    }
+    #loader-bar {
+      height: 100%;
+      background: #fff;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+    #loader-pct {
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      color: rgba(255,255,255,0.22);
+      font-weight: 300;
+    }
+
+    /* ─── Hero ───────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      background: #09090F;
+    }
+    /* Lueur atmosphérique centrale */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 75% 55% at 50% 46%,
+        rgba(110,110,145,0.09) 0%,
+        transparent 68%);
+      pointer-events: none;
+    }
+    /* Ligne décorative supérieure */
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 8%; right: 8%;
+      height: 1px;
+      background: linear-gradient(to right,
+        transparent, rgba(255,255,255,0.08) 30%,
+        rgba(255,255,255,0.08) 70%, transparent);
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 0 2rem;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 1.3s ease, transform 1.3s ease;
+    }
+    .hero-inner.reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero-eyebrow {
+      font-size: 1.16rem;
+      letter-spacing: 0.55em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(4.5rem, 13.5vw, 14rem);
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-indent: 0.18em;
+      line-height: 0.88;
+      color: #fff;
+    }
+    .hero-rule {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom,
+        rgba(255,255,255,0.28), transparent);
+      margin: 2.8rem auto;
+    }
+    .hero-tagline {
+      font-size: clamp(1.64rem, 3.1vw, 2.36rem);
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.68);
+    }
+    .hero-subtitle {
+      font-size: 1.16rem;
+      letter-spacing: 0.48em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.24);
+      font-weight: 300;
+      margin-top: 1.2rem;
+    }
+    /* Indicateur scroll */
+    .scroll-cue {
+      position: absolute;
+      bottom: 3rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column;
+      align-items: center; gap: 0.8rem;
+      opacity: 0;
+      transition: opacity 1.3s ease 0.4s;
+    }
+    .hero-inner.reveal ~ .scroll-cue { opacity: 1; }
+    .scroll-cue-label {
+      font-size: 1rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.18);
+    }
+    .scroll-cue-line {
+      display: block;
+      width: 1px; height: 52px;
+      background: linear-gradient(to bottom,
+        rgba(255,255,255,0.35), transparent);
+      transform-origin: top center;
+      animation: lineFlow 2.4s ease-in-out infinite;
+    }
+    @keyframes lineFlow {
+      0%   { transform: scaleY(0); opacity: 0; }
+      25%  { opacity: 1; }
+      100% { transform: scaleY(1); opacity: 0; }
+    }
+
+    /* ─── Section Scroll ──────────────────────────────────────── */
+    #scroll-section {
+      position: relative;
+      height: 500vh;
+    }
+    #sticky-wrap {
+      position: sticky; top: 0;
+      width: 100%; height: 100vh;
+      overflow: hidden;
+      background: #09090F;
+    }
+    #watch-canvas {
+      position: absolute; inset: 0;
+      display: block;
+    }
+    #source-video {
+      position: absolute;
+      top: -1px; left: -1px;
+      width: 1px; height: 1px;
+      opacity: 0; pointer-events: none;
+    }
+
+    /* ─── Rideaux ─────────────────────────────────────────────── */
+    #curtain-l,
+    #curtain-r {
+      position: absolute;
+      top: 0; height: 100%;
+      width: 50%;
+      background: #09090F;
+      z-index: 10;
+      will-change: transform;
+    }
+    #curtain-l { left: 0; }
+    #curtain-r { right: 0; }
+    /* Ombre sur le bord intérieur de chaque rideau (profondeur) */
+    #curtain-l::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 90px;
+      background: linear-gradient(to right, transparent, rgba(0,0,0,0.55));
+    }
+    #curtain-r::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      width: 90px;
+      background: linear-gradient(to left, transparent, rgba(0,0,0,0.55));
+    }
+
+    /* ─── Couches de texte ────────────────────────────────────── */
+    .txt-layer {
+      position: absolute;
+      top: 50%; left: 5%;
+      transform: translateY(-50%);
+      width: 34%;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .txt-layer.align-right {
+      left: auto; right: 5%;
+      text-align: right;
+    }
+    .txt-layer.active { opacity: 1; }
+
+    .layer-tag {
+      display: block;
+      font-size: 0.58rem;
+      letter-spacing: 0.48em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+    .txt-layer h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fff;
+    }
+
+    /* Animations d'entrée — une par couche */
+    @keyframes inLeft {
+      from { opacity: 0; transform: translateY(-50%) translateX(-38px); }
+      to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+    }
+    @keyframes inRight {
+      from { opacity: 0; transform: translateY(-50%) translateX(38px); }
+      to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+    }
+    @keyframes inUp {
+      from { opacity: 0; transform: translateY(calc(-50% + 30px)) scale(0.96); }
+      to   { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+
+    #layer-1.active { animation: inLeft  0.7s cubic-bezier(0.16,1,0.3,1) forwards; }
+    #layer-2.active { animation: inRight 0.7s cubic-bezier(0.16,1,0.3,1) forwards; }
+    #layer-3.active { animation: inUp   0.8s cubic-bezier(0.16,1,0.3,1) forwards; }
+    #layer-4.active { animation: inRight 0.7s cubic-bezier(0.16,1,0.3,1) forwards; }
+    #layer-5.active { animation: inLeft  0.7s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+    /* ─── Tech Specs ──────────────────────────────────────────── */
+    #tech-specs {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: #09090F;
+      padding: 6rem 2rem;
+      opacity: 0;
+      transform: translateY(38px);
+      transition: opacity 0.95s ease, transform 0.95s ease;
+    }
+    #tech-specs.visible { opacity: 1; transform: translateY(0); }
+
+    .section-eyebrow {
+      font-size: 0.55rem;
+      letter-spacing: 0.58em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.18);
+      font-weight: 300;
+      margin-bottom: 5rem;
+    }
+    .specs-grid {
+      display: flex;
+      align-items: center;
+      width: min(940px, 88vw);
+    }
+    .spec-col {
+      flex: 1;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+    .spec-icon {
+      width: 2.1rem; height: 2.1rem;
+      color: rgba(255,255,255,0.38);
+      display: block;
+      margin: 0 auto 1.8rem;
+    }
+    .spec-sep {
+      width: 1px; height: 135px;
+      background: rgba(255,255,255,0.09);
+      flex-shrink: 0;
+    }
+    .spec-val {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.12rem;
+      margin-bottom: 0.9rem;
+    }
+    .spec-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(3.5rem, 5.5vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1;
+      color: #fff;
+    }
+    .spec-unit {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.38);
+      padding-top: 0.5rem;
+    }
+    .spec-lbl {
+      display: block;
+      font-size: 0.58rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.26);
+      font-weight: 300;
+    }
+    .spec-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.35rem, 2.4vw, 2.3rem);
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.25;
+    }
+
+    /* ─── CTA ─────────────────────────────────────────────────── */
+    #cta {
+      position: relative;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2.8rem;
+      background: #09090F;
+      padding: 5rem 2rem;
+      opacity: 0;
+      transform: translateY(38px);
+      transition: opacity 1.05s ease 0.1s, transform 1.05s ease 0.1s;
+    }
+    #cta.visible { opacity: 1; transform: translateY(0); }
+    #cta::after {
+      content: 'VANTA ONE';
+      position: absolute;
+      bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.5rem;
+      letter-spacing: 0.6em;
+      text-indent: 0.6em;
+      color: rgba(255,255,255,0.08);
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+    }
+    .cta-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.5rem, 6.5vw, 6.5rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-align: center;
+      line-height: 1.06;
+      color: #fff;
+    }
+    .cta-btn {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.38);
+      color: #fff;
+      text-decoration: none;
+      padding: 1.15rem 4.8rem;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      transition: background 0.45s ease, border-color 0.45s ease, color 0.45s ease;
+      margin-top: 0.3rem;
+    }
+    .cta-btn:hover {
+      background: #fff;
+      color: #09090F;
+      border-color: #fff;
+    }
+    .cta-note {
+      font-size: 0.56rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.18);
+      font-weight: 300;
+    }
+
+    /* ─── Responsive ──────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      #scroll-section { height: 600vh; }
+      .txt-layer,
+      .txt-layer.align-right {
+        left: 50%; right: auto;
+        width: 82%;
+        text-align: center;
+        transform: translate(-50%, -50%);
+        background: rgba(9,9,15,0.78);
+        padding: 1.4rem 1.8rem;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+      #layer-1.active,
+      #layer-2.active,
+      #layer-3.active,
+      #layer-4.active,
+      #layer-5.active {
+        animation: inMob 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
+      }
+      @keyframes inMob {
+        from { opacity: 0; transform: translate(-50%, calc(-50% + 22px)); }
+        to   { opacity: 1; transform: translate(-50%, -50%); }
+      }
+      .specs-grid { flex-direction: column; gap: 0; }
+      .spec-sep { width: 50px; height: 1px; margin: 0 auto; }
+      .spec-col { padding: 2.2rem 1rem; }
+    }
+    /* Téléphone en portrait : la montre est cadrée en haut (voir drawFrame),
+       le texte passe dessous au lieu de la recouvrir */
+    @media (max-width: 768px) and (orientation: portrait) {
+      .txt-layer,
+      .txt-layer.align-right {
+        top: auto; bottom: 9%;
+        transform: translateX(-50%);
+      }
+      #layer-1.active,
+      #layer-2.active,
+      #layer-3.active,
+      #layer-4.active,
+      #layer-5.active {
+        animation: inMobLow 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
+      }
+      @keyframes inMobLow {
+        from { opacity: 0; transform: translate(-50%, 22px); }
+        to   { opacity: 1; transform: translate(-50%, 0); }
+      }
+    }
+    /* ── Téléphone : textes vraiment centrés (correctif Synoûs) ──
+       L'espacement des lettres laisse un blanc après la dernière lettre : on le
+       compense par un retrait à gauche identique, sur toutes les lignes. */
+    @media (max-width: 768px) {
+      .loader-brand { font-size: 2rem; letter-spacing: .32em; text-indent: 0; padding-left: .32em; white-space: nowrap; text-align: center; }
+      .loader-hint { letter-spacing: .3em; padding-left: .3em; text-align: center; }
+      #loader-pct { letter-spacing: .3em; padding-left: .3em; }
+      .hero-inner { padding: 0 6vw; }
+      .hero-eyebrow { font-size: .78rem; letter-spacing: .34em; padding-left: .34em; margin-bottom: 1.4rem; }
+      .hero-title { letter-spacing: .1em; text-indent: 0; padding-left: .1em; }
+      .hero-tagline { letter-spacing: .06em; font-size: 1.45rem; line-height: 1.4; }
+      .br-m { display: block; }
+      .hero-subtitle { font-size: .72rem; letter-spacing: .24em; padding-left: .24em; line-height: 2; }
+      .cta-title { font-size: 2.6rem; letter-spacing: .02em; }
+      .cta-btn { padding: 1.05rem 1.6rem 1.05rem calc(1.6rem + .3em); letter-spacing: .3em; white-space: nowrap; text-align: center; }
+      .cta-note { letter-spacing: .3em; padding-left: .3em; text-align: center; line-height: 1.8; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Loader ─────────────────────────────────────────────── -->
+  <div id="loader">
+    <div class="loader-brand">VANTA ONE</div>
+    <div class="loader-hint">Préparation en cours</div>
+    <div class="loader-bar-track">
+      <div id="loader-bar"></div>
+    </div>
+    <span id="loader-pct">0%</span>
+  </div>
+
+  <!-- ── Section 1 : Hero ──────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-inner" id="hero-inner">
+      <p class="hero-eyebrow">Présentation exclusive</p>
+      <h1 class="hero-title">VANTA ONE</h1>
+      <div class="hero-rule"></div>
+      <p class="hero-tagline">Conçu pour durer.<span class="br-m"></span> Pensé pour vous.</p>
+      <p class="hero-subtitle">Titanium &nbsp;·&nbsp; Saphir &nbsp;·&nbsp; Intelligence embarquée</p>
+    </div>
+    <div class="scroll-cue" id="scroll-cue">
+      <span class="scroll-cue-label">Défiler</span>
+      <span class="scroll-cue-line"></span>
+    </div>
+  </section>
+
+  <!-- ── Section 2 : Animation scroll + rideau ─────────────── -->
+  <section id="scroll-section">
+    <div id="sticky-wrap">
+
+      <!-- Canvas principal -->
+      <canvas id="watch-canvas"></canvas>
+
+      <!-- Rideaux théâtraux -->
+      <div id="curtain-l"></div>
+      <div id="curtain-r"></div>
+
+      <!-- Couche 1 : Verre saphir (gauche) -->
+      <div class="txt-layer" id="layer-1" data-start="0.22" data-end="0.35">
+        <span class="layer-tag">Verre saphir</span>
+        <h2>Résistance sans compromis</h2>
+      </div>
+
+      <!-- Couche 2 : Écran AMOLED (droite) -->
+      <div class="txt-layer align-right" id="layer-2" data-start="0.38" data-end="0.52">
+        <span class="layer-tag">Écran AMOLED</span>
+        <h2>72&nbsp;millions de couleurs</h2>
+      </div>
+
+      <!-- Couche 3 : Boîtier titane (gauche) -->
+      <div class="txt-layer" id="layer-3" data-start="0.55" data-end="0.68">
+        <span class="layer-tag">Boîtier titane</span>
+        <h2>7 grammes.&nbsp;<em>Une armure.</em></h2>
+      </div>
+
+      <!-- Couche 4 : Capteurs (droite) -->
+      <div class="txt-layer align-right" id="layer-4" data-start="0.70" data-end="0.83">
+        <span class="layer-tag">Capteurs</span>
+        <h2>Votre santé, en temps réel</h2>
+      </div>
+
+      <!-- Couche 5 : Bracelet (gauche) -->
+      <div class="txt-layer" id="layer-5" data-start="0.85" data-end="0.97">
+        <span class="layer-tag">Bracelet</span>
+        <h2>Confort pensé pour chaque poignet</h2>
+      </div>
+
+    </div><!-- /sticky-wrap -->
+  </section>
+
+  <!-- ── Section 3 : Caractéristiques techniques ───────────── -->
+  <section id="tech-specs" class="anim-section">
+    <p class="section-eyebrow">Caractéristiques techniques</p>
+    <div class="specs-grid">
+
+      <!-- Autonomie -->
+      <div class="spec-col">
+        <svg class="spec-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="9" width="22" height="14" rx="2.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M26 13.5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="8" y1="16" x2="18" y2="16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <div class="spec-val">
+          <span class="spec-num" data-target="18">0</span>
+          <span class="spec-unit">h</span>
+        </div>
+        <span class="spec-lbl">Autonomie</span>
+      </div>
+
+      <div class="spec-sep"></div>
+
+      <!-- Étanchéité -->
+      <div class="spec-col">
+        <svg class="spec-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 4L7.5 16.5C6 18.8 5 21 5 23C5 27.4 10.1 30 16 30C21.9 30 27 27.4 27 23C27 21 26 18.8 24.5 16.5L16 4Z"
+            stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+        <div class="spec-val">
+          <span class="spec-num" data-target="50">0</span>
+          <span class="spec-unit">m</span>
+        </div>
+        <span class="spec-lbl">Étanchéité</span>
+      </div>
+
+      <div class="spec-sep"></div>
+
+      <!-- Charge sans fil -->
+      <div class="spec-col">
+        <svg class="spec-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M6.5 17C6.5 10.1 10.8 5 16 5C21.2 5 25.5 10.1 25.5 17"
+            stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M10.5 17C10.5 13.1 12.9 10 16 10C19.1 10 21.5 13.1 21.5 17"
+            stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="16" cy="22.5" r="2.5" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+        <span class="spec-text">Charge<br>sans fil</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Section 4 : CTA ────────────────────────────────────── -->
+  <section id="cta" class="anim-section">
+    <h2 class="cta-title">Découvrez<br>VANTA ONE</h2>
+    <a href="#" class="cta-btn">Commander maintenant</a>
+    <p class="cta-note">Disponible en édition limitée</p>
+  </section>
+
+  <script>
+    'use strict';
+
+    /* ══════════════════════════════════════════════════════════
+       État global
+    ══════════════════════════════════════════════════════════ */
+    const frames      = [];
+    let currentFrame  = -1;
+    let ticking       = false;
+    let framesReady   = false;
+    let sectionAbsTop = 0;
+    let scrollableH   = 0;
+
+    const canvasEl    = document.getElementById('watch-canvas');
+    const ctx         = canvasEl.getContext('2d');
+    const scrollSect  = document.getElementById('scroll-section');
+    const curtainL    = document.getElementById('curtain-l');
+    const curtainR    = document.getElementById('curtain-r');
+    const IMG_SCALE   = 0.88;
+
+    const TEXT_LAYERS = [
+      { el: document.getElementById('layer-1'), start: 0.22, end: 0.35 },
+      { el: document.getElementById('layer-2'), start: 0.38, end: 0.52 },
+      { el: document.getElementById('layer-3'), start: 0.55, end: 0.68 },
+      { el: document.getElementById('layer-4'), start: 0.70, end: 0.83 },
+      { el: document.getElementById('layer-5'), start: 0.85, end: 0.97 },
+    ];
+
+    /* ══════════════════════════════════════════════════════════
+       Loader
+    ══════════════════════════════════════════════════════════ */
+    function setProgress(ratio) {
+      const pct = Math.round(ratio * 100);
+      document.getElementById('loader-bar').style.width = pct + '%';
+      document.getElementById('loader-pct').textContent = pct + '%';
+    }
+
+    function hideLoader() {
+      document.getElementById('loader').classList.add('hidden');
+      /* Révèle le contenu hero */
+      setTimeout(() => {
+        const hi = document.getElementById('hero-inner');
+        if (hi) hi.classList.add('reveal');
+        const sc = document.getElementById('scroll-cue');
+        if (sc) sc.style.opacity = '1';
+      }, 120);
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       Canvas — dimensionnement DPR
+    ══════════════════════════════════════════════════════════ */
+    let dpr = 1;
+
+    function resizeCanvas() {
+      dpr = window.devicePixelRatio || 1;
+      canvasEl.width  = window.innerWidth  * dpr;
+      canvasEl.height = window.innerHeight * dpr;
+      canvasEl.style.width  = window.innerWidth  + 'px';
+      canvasEl.style.height = window.innerHeight + 'px';
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(dpr, dpr);
+    }
+
+    /* Emprise horizontale de la montre dans la vidéo (px sur 1920),
+       mesurée toutes les 8 frames puis lissée. Sert au cadrage portrait :
+       la « caméra » recule à mesure que la montre se désassemble. */
+    const SPAN = [[570,1395],[570,1407],[570,1427],[535,1458],[419,1487],
+      [296,1510],[233,1531],[203,1551],[192,1572],[192,1596],[195,1624],
+      [207,1659],[230,1702],[258,1748],[283,1787],[302,1808],[312,1816],
+      [317,1818],[319,1818]];
+
+    function spanAt(i) {
+      const f = Math.min(Math.max(i, 0), 144) / 8;
+      const k = Math.floor(f), t = f - k;
+      const a = SPAN[k], b = SPAN[Math.min(k + 1, SPAN.length - 1)];
+      return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    }
+
+    function drawFrame(img, i = currentFrame) {
+      if (!img || !img.complete || img.naturalWidth === 0) return;
+      const cw = window.innerWidth, ch = window.innerHeight;
+      const iw = img.naturalWidth,  ih = img.naturalHeight;
+      let scale, dx, dy;
+      if (cw < ch) {
+        /* Portrait (mobile) : cadrer la montre entière, sinon on n'en voit qu'un tiers */
+        const k = iw / 1920;
+        const [l, r] = spanAt(i).map(v => v * k);
+        scale = Math.min((cw * 0.92) / (r - l), (ch * 0.62) / ih);
+        dx = cw / 2 - ((l + r) / 2) * scale;
+        dy = ch * 0.40 - (ih / 2) * scale;
+      } else {
+        scale = Math.max(cw / iw, ch / ih) * IMG_SCALE;
+        dx = (cw - iw * scale) / 2;
+        dy = (ch - ih * scale) / 2;
+      }
+      ctx.fillStyle = '#09090F';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(img, dx, dy, iw * scale, ih * scale);
+      /* Le fond de la vidéo est noir pur (#000) : on le remonte au bleu nuit
+         du site pour que le cadre de l'image disparaisse */
+      ctx.globalCompositeOperation = 'lighten';
+      ctx.fillRect(dx, dy, iw * scale, ih * scale);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       Chargement des frames (pré-extraites de la vidéo)
+       public/frames/f001.webp … f145.webp, 24 fps, 1920×1080.
+       Régénérer : ffmpeg -i "public/Vidéo Montre Connecté en éclaté.mp4"
+         -vsync 0 -c:v libwebp -quality 80 public/frames/f%03d.webp
+       (L'ancienne extraction vidéo → canvas → toBlob plantait en
+       ouverture locale file:// : « tainted canvas ».)
+    ══════════════════════════════════════════════════════════ */
+    const FRAME_COUNT = 145;
+    const framePath   = i => `public/frames/f${String(i + 1).padStart(3, '0')}.webp`;
+
+    /* Téléphone : une image sur deux suffit (animation identique, moitié moins à charger) */
+    const LIGHT = Math.min(window.innerWidth, window.innerHeight) < 600;
+
+    function loadFrames() {
+      let done = 0;
+      const list = Array.from({ length: FRAME_COUNT }, (_, i) => i)
+        .filter(i => !LIGHT || i % 2 === 0 || i === FRAME_COUNT - 1);
+      return Promise.all(list.map(i =>
+        new Promise(resolve => {
+          const img = new Image();
+          img.decoding = 'async';
+          img.onload = img.onerror = () => {
+            done++;
+            setProgress(done / list.length);
+            resolve();
+          };
+          img.src = framePath(i);
+          frames[i] = img;
+        })
+      )).then(() => {
+        if (LIGHT) for (let i = 1; i < FRAME_COUNT; i++) if (!frames[i]) frames[i] = frames[i - 1];
+      });
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       Easing
+    ══════════════════════════════════════════════════════════ */
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       Couches de texte
+    ══════════════════════════════════════════════════════════ */
+    function updateTextLayers(progress) {
+      TEXT_LAYERS.forEach(({ el, start, end }) => {
+        const on  = progress >= start && progress <= end;
+        const was = el.classList.contains('active');
+        if (on && !was) {
+          el.classList.remove('active');
+          void el.offsetWidth; /* force reflow → relance l'animation CSS */
+          el.classList.add('active');
+        } else if (!on && was) {
+          el.classList.remove('active');
+        }
+      });
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       ScrollY cross-browser
+    ══════════════════════════════════════════════════════════ */
+    function getScrollY() {
+      return window.scrollY
+        ?? window.pageYOffset
+        ?? document.documentElement.scrollTop
+        ?? document.body.scrollTop
+        ?? 0;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       Cache des métriques de mise en page
+    ══════════════════════════════════════════════════════════ */
+    function cacheLayout() {
+      const r       = scrollSect.getBoundingClientRect();
+      sectionAbsTop = getScrollY() + r.top;
+      scrollableH   = scrollSect.offsetHeight - window.innerHeight;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       Logique d'animation au scroll
+    ══════════════════════════════════════════════════════════ */
+    function updateScroll() {
+      if (!framesReady || frames.length === 0) return;
+
+      /* Recalcul défensif si scrollableH semble invalide */
+      if (scrollableH <= 0) cacheLayout();
+
+      const sy = getScrollY();
+      const progress = scrollableH > 0
+        ? Math.max(0, Math.min(1, (sy - sectionAbsTop) / scrollableH))
+        : 0;
+
+      /* ── Phase 1 : Rideau théâtral (0 % – 20 %) ─────────── */
+      if (progress <= 0.20) {
+        const p    = progress / 0.20;
+        const ease = easeInOutCubic(p);
+        curtainL.style.transform = `translateX(${-ease * 100}%)`;
+        curtainR.style.transform = `translateX(${ease * 100}%)`;
+        if (currentFrame !== 0) {
+          currentFrame = 0;
+          drawFrame(frames[0], 0);
+        }
+        TEXT_LAYERS.forEach(({ el }) => el.classList.remove('active'));
+        return;
+      }
+
+      /* ── Phase 2 : Désassemblage (20 % – 100 %) ─────────── */
+      curtainL.style.transform = 'translateX(-100%)';
+      curtainR.style.transform = 'translateX(100%)';
+
+      const animProg = (progress - 0.20) / 0.80;
+      const fi       = Math.min(
+        Math.floor(animProg * frames.length),
+        frames.length - 1
+      );
+
+      if (fi !== currentFrame) {
+        currentFrame = fi;
+        drawFrame(frames[currentFrame]);
+      }
+
+      updateTextLayers(progress);
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       Scroll listener — RAF throttle
+    ══════════════════════════════════════════════════════════ */
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          updateScroll();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    /* ══════════════════════════════════════════════════════════
+       Compteurs animés
+    ══════════════════════════════════════════════════════════ */
+    function animateCounters() {
+      document.querySelectorAll('.spec-num').forEach(el => {
+        const target = parseInt(el.dataset.target, 10);
+        const dur    = 1800;
+        const t0     = performance.now();
+        (function tick(now) {
+          const t     = Math.min((now - t0) / dur, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(eased * target);
+          if (t < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       Intersection Observers
+    ══════════════════════════════════════════════════════════ */
+    function initObservers() {
+      /* Fade-in sections 3 et 4 */
+      const fadeObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            fadeObs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.18 });
+      document.querySelectorAll('.anim-section').forEach(el => fadeObs.observe(el));
+
+      /* Compteurs — déclenchement unique */
+      const cntObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            animateCounters();
+            cntObs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.28 });
+      const specs = document.getElementById('tech-specs');
+      if (specs) cntObs.observe(specs);
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       Resize
+    ══════════════════════════════════════════════════════════ */
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      cacheLayout();
+      if (framesReady && frames.length > 0 && currentFrame >= 0) {
+        drawFrame(frames[Math.min(currentFrame, frames.length - 1)]);
+      }
+    });
+
+    /* ══════════════════════════════════════════════════════════
+       Initialisation
+    ══════════════════════════════════════════════════════════ */
+    async function init() {
+      resizeCanvas();
+      initObservers();
+
+      /* Fond noir pendant le chargement */
+      ctx.fillStyle = '#09090F';
+      ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+
+      /* Une image par frame source (24 fps) pour éviter les à-coups */
+      await loadFrames();
+
+      framesReady = true;
+      cacheLayout();
+
+      /* Première frame sur le canvas (rideaux fermés au-dessus) */
+      drawFrame(frames[0], 0);
+
+      await new Promise(r => setTimeout(r, 280));
+      hideLoader();
+    }
+
+    init().catch(err => {
+      console.error('[VANTA ONE] init:', err);
+      hideLoader();
+    });
+  </script>
+
+
+<!-- Bandeau Synoûs : retour au site -->
+</body>
+</html>

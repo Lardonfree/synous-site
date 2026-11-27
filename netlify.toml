@@ -1,32 +1,53 @@
 # ============================================================
-#  netlify.toml — Synoûs
-#  Security headers pour synous.be
-#  Fonts auto-hébergées, Lucide (unpkg), vidéos YouTube/Vimeo
+#  netlify.toml — Synoûs (site multipage)
+#  - Les pages sont générées par _src/build.py (python _src/build.py).
+#  - La politique de sécurité du contenu (CSP) est dans chaque page
+#    (balise <meta>), pour que les démos de /demos/ gardent la leur.
 # ============================================================
 
 [build]
   publish = "."
   command = ""
 
+# En-têtes de sécurité communs à tout le site
 [[headers]]
   for = "/*"
   [headers.values]
-
-    # Empêche le clickjacking
     X-Frame-Options = "SAMEORIGIN"
-
-    # Empêche le MIME sniffing
     X-Content-Type-Options = "nosniff"
-
-    # Force HTTPS pour 1 an
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
-
-    # Contrôle les infos envoyées aux sites tiers
     Referrer-Policy = "strict-origin-when-cross-origin"
-
-    # Désactive les fonctionnalités navigateur inutiles
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
-    # Content Security Policy
-    # 'unsafe-inline' nécessaire pour les scripts inline (animations, Lucide, etc.)
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://js.hcaptcha.com https://newassets.hcaptcha.com; style-src 'self' 'unsafe-inline' https://newassets.hcaptcha.com; font-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://newassets.hcaptcha.com; img-src 'self' data: https:; connect-src 'self' https://unpkg.com https://hcaptcha.com https://*.hcaptcha.com; frame-ancestors 'self';"
+# Sites de démonstration : visibles, mais pas indexés par Google
+[[headers]]
+  for = "/demos/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Images et scripts : cache navigateur d'un jour ; polices : un an
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Les réalisations sont désormais sur la page Site web
+[[redirects]]
+  from = "/realisations"
+  to = "/creation-site-web/#realisations"
+  status = 301
+[[redirects]]
+  from = "/realisations/*"
+  to = "/creation-site-web/#realisations"
+  status = 301
+
+# Les sources du générateur ne sont pas publiques
+[[redirects]]
+  from = "/_src/*"
+  to = "/"
+  status = 404
+  force = true

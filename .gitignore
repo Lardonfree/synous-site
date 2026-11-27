@@ -2,3 +2,5 @@
 Thumbs.db
 *.log
 desktop.ini
+.netlify/
+__pycache__/

@@ -1,0 +1,62 @@
+
+<!-- HÉROS -->
+<section class="phero" style="padding-bottom:56px">
+  <canvas class="hero-particles" aria-hidden="true"></canvas>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="phero-side" aria-hidden="true"><i data-lucide="send"></i></div>
+  <div class="hero-content">
+    <div class="crumbs"><a href="/" data-i18n="nav.home"></a><span>/</span><span data-i18n="nav.contact"></span></div>
+    <div class="phero-meta"><span class="hero-tag" data-i18n="nav.cta"></span></div>
+    <h1 data-i18n="contact.h1"></h1>
+    <p class="hero-sub" data-i18n="ct.sub"></p>
+  </div>
+</section>
+
+<!-- FORMULAIRE ET CONTACT DIRECT -->
+<section id="contact" class="contact">
+  <div class="clayout">
+    <form id="cform" class="cform" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/contact/">
+      <input type="hidden" name="form-name" value="contact">
+      <input type="hidden" name="langue" value="fr">
+      <p style="display:none"><label>Ne pas remplir <input type="text" name="bot-field"></label></p>
+      <div class="fr">
+        <div class="fg"><label class="fl" for="fname" data-i18n="fm.name"></label><input type="text" class="fin" id="fname" name="nom" data-i18n-ph="fm.nameph" autocomplete="name" required></div>
+        <div class="fg"><label class="fl" for="femail" data-i18n="fm.contact"></label><input type="text" class="fin" id="femail" name="contact" data-i18n-ph="fm.contactph" autocomplete="email" required></div>
+      </div>
+      <div class="fg">
+        <label class="fl" for="fsujet" data-i18n="fm.subject"></label>
+        <select class="fin" id="fsujet" name="sujet">
+          <option value="site" data-i18n="fm.s.site"></option>
+          <option value="ia" data-i18n="fm.s.ia"></option>
+          <option value="cloud" data-i18n="fm.s.cloud"></option>
+          <option value="autre" data-i18n="fm.s.other"></option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl" for="fmsg" data-i18n="fm.msg"></label><textarea class="fin" id="fmsg" name="message" rows="4" data-i18n-ph="fm.msgph" required></textarea></div>
+      <div class="h-captcha" data-sitekey="c320687e-e1a6-44fc-8f8e-b8c01cd4dc8a" style="margin-bottom:16px"></div>
+      <button type="submit" class="bsub"><i data-lucide="send"></i><span data-i18n="fm.send"></span></button>
+      <p class="form-msg" role="alert"></p>
+    </form>
+    <div class="cdir">
+      <h3 data-i18n="ct.direct"></h3>
+      <a href="https://wa.me/32455153304" data-wa="32455153304" class="cb2 bwa" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle"></i><span>WhatsApp</span></a>
+      <a href="tel:+32455153304" class="cb2 btel"><i data-lucide="phone"></i><span>+32 455 15 33 04</span><small data-i18n="ct.be"></small></a>
+      <a href="tel:+33643890062" class="cb2 btel"><i data-lucide="phone"></i><span>+33 6 43 89 00 62</span><small data-i18n="ct.fr"></small></a>
+      <a href="mailto:contact@synous.be" class="cb2 bmail"><i data-lucide="mail"></i><span>contact@synous.be</span></a>
+      <a href="https://calendly.com/contact-synous/" class="cb2 bcal" target="_blank" rel="noopener noreferrer"><i data-lucide="calendar"></i><span data-i18n="ct.cal"></span></a>
+    </div>
+  </div>
+  <p class="cnote" data-i18n="ct.note"></p>
+</section>
+
+<!-- ET ENSUITE ? -->
+<section class="sec-dark">
+  <p class="slbl" data-i18n="contact.n.label"></p>
+  <h2 class="sr" data-i18n="contact.n.title"></h2>
+  <div class="next-steps" style="margin-top:30px">
+    <div class="nstep sr"><b data-i18n="contact.n1.t"></b><p data-i18n="contact.n1.d"></p></div>
+    <div class="nstep sr"><b data-i18n="contact.n2.t"></b><p data-i18n="contact.n2.d"></p></div>
+    <div class="nstep sr"><b data-i18n="contact.n3.t"></b><p data-i18n="contact.n3.d"></p></div>
+  </div>
+</section>

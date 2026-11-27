@@ -1,0 +1,47 @@
+<a class="skip" href="#main" data-i18n="a11y.skip"></a>
+<div id="cursor-dot" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+
+<nav class="topnav">
+  <a class="nav-brand" href="/" data-i18n-aria="nav.home"><img class="nav-logo" src="/assets/img/logo-synous-nav.svg" alt="Synoûs" width="96" height="56"/></a>
+  <ul class="nav-links">
+    <li><a href="/" class="@@ACTIVE_HOME@@" data-i18n="nav.home"></a></li>
+    <li><a href="/creation-site-web/" class="@@ACTIVE_SITE@@" data-i18n="nav.sites"></a></li>
+    <li class="nav-drop">
+      <button class="nav-drop-btn@@ACTIVE_SERVICES@@" type="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.services"></span><span class="nav-soon" aria-hidden="true"></span><i data-lucide="chevron-down"></i></button>
+      <ul class="nav-menu">
+        <li class="nm-head" data-i18n="nav.soon.h"></li>
+        <li><a href="/automatisation-ia/" class="@@CUR_IA@@"><span class="nm-ico"><i data-lucide="zap"></i></span><span class="nm-txt"><strong><span data-i18n="nav.ia"></span><span class="badge badge-soon" data-i18n="badge.soon"></span></strong><small data-i18n="nav.ia.d"></small></span></a></li>
+        <li><a href="/cloud/" class="@@CUR_CLOUD@@"><span class="nm-ico"><i data-lucide="cloud"></i></span><span class="nm-txt"><strong><span data-i18n="nav.cloud"></span><span class="badge badge-soon" data-i18n="badge.soon"></span></strong><small data-i18n="nav.cloud.d"></small></span></a></li>
+      </ul>
+    </li>
+    <li><a href="/a-propos/" class="@@ACTIVE_ABOUT@@" data-i18n="nav.about"></a></li>
+    <li><a href="/contact/" class="nav-cta@@ACTIVE_CONTACT@@" data-i18n="nav.cta2"></a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switcher" role="group" aria-label="Langue / Taal / Language">
+      <button class="lang-btn active" type="button" data-lang="fr">FR</button>
+      <button class="lang-btn" type="button" data-lang="nl">NL</button>
+      <button class="lang-btn" type="button" data-lang="en">EN</button>
+    </div>
+    <button class="hamburger" id="hb" type="button" aria-controls="mm" aria-expanded="false" data-i18n-aria="nav.menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mm">
+  <a href="/" class="@@ACTIVE_HOME@@" data-i18n="nav.home"></a>
+  <a href="/creation-site-web/" class="@@ACTIVE_SITE@@"><span data-i18n="nav.sites"></span><span class="badge badge-on on-dark" data-i18n="badge.on"></span></a>
+  <p class="m-head" data-i18n="nav.soon.h"></p>
+  <a href="/automatisation-ia/" class="sub@@CUR_IA@@"><span data-i18n="nav.ia"></span><span class="badge badge-soon on-dark" data-i18n="badge.soon"></span></a>
+  <a href="/cloud/" class="sub@@CUR_CLOUD@@"><span data-i18n="nav.cloud"></span><span class="badge badge-soon on-dark" data-i18n="badge.soon"></span></a>
+  <a href="/a-propos/" class="@@ACTIVE_ABOUT@@" data-i18n="nav.about"></a>
+  <a href="/contact/" class="m-cta@@ACTIVE_CONTACT@@" data-i18n="nav.cta2"></a>
+  <a href="/mentions-legales.html" class="m-legal"><i data-lucide="file-text"></i><span data-i18n="nav.legal.full"></span></a>
+  <div class="mobile-lang">
+    <button class="lang-btn" type="button" data-lang="fr">FR</button>
+    <button class="lang-btn" type="button" data-lang="nl">NL</button>
+    <button class="lang-btn" type="button" data-lang="en">EN</button>
+  </div>
+</div>
+
+<main id="main">

@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lumière & Vœux — Wedding Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+<!-- Preload all section images so they're cached before any flip animation needs them -->
+<link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=80">
+<link rel="preload" as="image" fetchpriority="high" href="public/traiteur.webp">
+<link rel="preload" as="image" fetchpriority="high" href="public/photographe.webp">
+<link rel="preload" as="image" fetchpriority="high" href="public/dj-musique.webp">
+<link rel="preload" as="image" fetchpriority="high" href="public/decoration.webp">
+<!-- StPageFlip (locally patched so the canvas fill matches the cream palette
+     instead of hardcoded white) + html2canvas -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="page-flip.local.js?v=2"></script>
+<style>
+  :root {
+    --creme: #FAF6EF;
+    --champagne: #E8D5B0;
+    --champagne-pale: #F1E3C5;
+    --marron: #8B6555;
+    --marron-soft: #A8826F;
+    --ivoire: #2C1F17;
+    --ivoire-soft: #4a382c;
+    --flip-dur: 1100ms;
+    --flip-ease: cubic-bezier(.62, .04, .32, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: var(--creme);
+    overflow: hidden;
+    font-family: 'Lora', Georgia, serif;
+    color: var(--ivoire);
+    cursor: none;
+  }
+
+  /* ===== Custom cursor ===== */
+  .cursor-dot {
+    position: fixed;
+    top: 0; left: 0;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--marron);
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width .25s ease, height .25s ease, background .25s ease, opacity .25s ease;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring {
+    position: fixed;
+    top: 0; left: 0;
+    width: 28px; height: 28px;
+    border: 1px solid var(--marron);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width .3s ease, height .3s ease, border-color .25s ease, opacity .3s ease;
+    opacity: .55;
+  }
+  body.hover-link .cursor-dot { width: 14px; height: 14px; background: var(--marron); }
+  body.hover-link .cursor-ring { width: 42px; height: 42px; opacity: .9; border-color: var(--marron-soft); }
+
+  /* ===== Layer stage (3D context for all full-viewport layers) ===== */
+  .layer-stage {
+    position: fixed;
+    inset: 0;
+    background: var(--creme);
+    perspective: 3400px;
+    perspective-origin: 50% 50%;
+    overflow: hidden;
+  }
+  .layer {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    will-change: transform;
+    visibility: hidden;
+  }
+  .layer.is-active { visibility: visible; }
+  .layer.is-flipping {
+    transition: transform 900ms cubic-bezier(.55, .02, .35, 1);
+  }
+  .layer-cover { z-index: 30; }
+  .layer-hero  { z-index: 20; }
+  /* layer-book hosts StPageFlip — strip the 3D context the cover/hero need, since
+     it conflicts with StPageFlip's internal 3D transforms (backward flips
+     specifically don't render properly when wrapped in preserve-3d). */
+  .layer-book {
+    z-index: 10;
+    transform-style: flat;
+    backface-visibility: visible;
+  }
+
+  /* Layer-back paper face (visible during flip when layer rotates past 90°) */
+  .layer .layer-back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(232,213,176,.45) 0%, rgba(232,213,176,0) 60%),
+      var(--creme);
+  }
+  .layer .layer-back::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(139,101,85,.018) 0 2px, transparent 2px 6px),
+      repeating-linear-gradient(-45deg, rgba(139,101,85,.018) 0 2px, transparent 2px 6px);
+    pointer-events: none;
+  }
+  .layer .layer-back::after {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0; width: 80px;
+    background: linear-gradient(90deg, rgba(0,0,0,.22) 0%, rgba(0,0,0,0) 100%);
+    pointer-events: none;
+  }
+  /* The visible front face of each layer (the actual content) */
+  .layer .layer-front {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    overflow: hidden;
+  }
+
+  /* ===== Book inside its layer =====
+     Explicit cream background at every level so any band that appears around
+     the book (above, below, sides) is uniformly cream — matching the rest of
+     the site. StPageFlip's internal wrappers and canvas get the same cream
+     fallback so empty pixels never show through as dark. */
+  .layer-book {
+    background: var(--creme);
+  }
+  .layer-book .book-stage {
+    position: absolute;
+    inset: 0;
+    background: var(--creme);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #book, .stf__parent, .stf__wrapper, .stf__item {
+    background: var(--creme);
+  }
+
+  /* ===== Interactive contact form overlay =====
+     The contact spread is pre-rendered to an image like the other pages, but the
+     form element is skipped during rendering. After init, we move the real HTML
+     form into this overlay positioned on top of the right page. Visible only
+     when the Contact section is current and no flip is in progress, so users
+     can actually fill it. */
+  .contact-form-overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(18px);
+    transition: opacity .6s cubic-bezier(.4, 0, .2, 1), transform .6s cubic-bezier(.4, 0, .2, 1);
+    box-sizing: border-box;
+  }
+  /* The cloned .contact-right-inner inside the overlay keeps its own flex
+     layout — info card + footer remain as invisible layout spacers so the
+     form sits at the same y position as in the rendered image. */
+  .contact-form-overlay .contact-right-inner {
+    background: transparent;
+  }
+  .contact-form-overlay .contact-info,
+  .contact-form-overlay .contact-footer {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .book-portrait .contact-form-overlay { left: 0; right: 0; width: 100%; }
+  .book-portrait .layer-book .book-stage { display: block; overflow-x: hidden; overflow-y: auto;
+    -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .book-portrait #book { height: auto; }
+  .book-portrait .service-img { bottom: auto; height: var(--vh-px, 100vh); }
+  .book-portrait .service-body { padding-bottom: 104px; }
+  /* ── Téléphone tenu à la verticale : une page à la fois (correctif Synoûs) ── */
+  .book-portrait .nav-arrows { top: auto; bottom: 16px; right: 14px; transform: none; flex-direction: row; gap: 8px; }
+  .book-portrait .nav-arrow { width: 40px; height: 40px; }
+  .book-portrait .page-counter { min-width: 48px; letter-spacing: .15em; }
+  .book-portrait .service-body { padding: 74px 26px 78px; }
+  .book-portrait .service-title { font-size: 50px; margin-bottom: 8px; }
+  .book-portrait .service-subtitle { font-size: 17px; margin-bottom: 16px; }
+  .book-portrait .service-paragraph { font-size: 14px; line-height: 1.62; margin-bottom: 14px; }
+  .book-portrait .service-list li { padding: 8px 0; font-size: 14px; }
+  .book-portrait .contact-right-inner, .book-portrait .contact-left-inner { padding: 60px 22px 104px; gap: 14px; }
+  .book-portrait .contact-form { gap: 10px 14px; }
+  .book-portrait .contact-right-inner { justify-content: flex-start; }
+  .book-portrait .contact-right-page .contact-footer, .book-portrait .contact-form-overlay .contact-footer { display: none; }
+  .book-portrait .contact-info { padding: 16px 20px !important; }
+  .book-portrait .contact-form textarea { height: 64px; min-height: 64px; }
+  .book-portrait .contact-form .field { min-width: 0; }
+  .book-portrait .contact-form input, .book-portrait .contact-form textarea { min-width: 0; width: 100%; }
+  @media (hover: none), (pointer: coarse) { .cursor-dot, .cursor-ring { display: none !important; } }
+
+  .contact-form-overlay.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  /* Each field of the overlay fades in with a tiny stagger for elegance */
+  .contact-form-overlay .field,
+  .contact-form-overlay .form-submit {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .contact-form-overlay.is-visible .field,
+  .contact-form-overlay.is-visible .form-submit { opacity: 1; transform: translateY(0); }
+  .contact-form-overlay.is-visible .field:nth-child(1)  { transition-delay: .20s; }
+  .contact-form-overlay.is-visible .field:nth-child(2)  { transition-delay: .26s; }
+  .contact-form-overlay.is-visible .field:nth-child(3)  { transition-delay: .32s; }
+  .contact-form-overlay.is-visible .field:nth-child(4)  { transition-delay: .38s; }
+  .contact-form-overlay.is-visible .field:nth-child(5)  { transition-delay: .44s; }
+  .contact-form-overlay.is-visible .form-submit         { transition-delay: .52s; }
+  #book {
+    width: 100vw;
+    height: 100vh;
+    /* StPageFlip resizes its internal blocks; we keep this wrapper to host it */
+  }
+  /* Each .bookpage is one half of a spread (or the lone cover/back cover) */
+  .bookpage {
+    background: var(--creme);
+    overflow: hidden;
+    /* StPageFlip wraps this in its own positioned block; width/height handled via library */
+  }
+  .bookpage .page-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  /* Force StPageFlip pages to always be in the layout — its default `display: none`
+     prevents the off-spread bookpages from decoding their images, so they appear
+     blank during the flip and only render after. Keeping them display:block at all
+     times means the browser fully decodes the <img> tags up front; the library's
+     z-index/position handles which spread is visible. */
+  .stf__item { display: block !important; }
+
+  /* Soft paper grain on every bookpage */
+  .bookpage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(139,101,85,.05) 0%, transparent 40%),
+      radial-gradient(circle at 20% 80%, rgba(139,101,85,.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .bookpage > * { position: relative; z-index: 1; }
+  /* StPageFlip handles its own dynamic spine shadow via drawShadow:true */
+
+  /* ===== Top navigation menu ===== */
+  .topnav {
+    position: fixed;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 80;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    padding: 10px 28px;
+    background: rgba(250, 246, 239, 0.94);
+    border: 1px solid rgba(139, 101, 85, .18);
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .6s ease;
+    box-shadow: 0 2px 18px rgba(44, 31, 23, 0.06);
+  }
+  .topnav.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .topnav .brand {
+    font-family: 'Great Vibes', cursive;
+    font-size: 22px;
+    color: var(--marron);
+    line-height: 1;
+    padding-right: 20px;
+    border-right: 1px solid rgba(139, 101, 85, .25);
+    margin-right: 4px;
+  }
+  .topnav .nav-link {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: .04em;
+    color: var(--ivoire-soft);
+    background: none;
+    border: none;
+    cursor: none;
+    padding: 4px 2px;
+    position: relative;
+    transition: color .2s ease;
+  }
+  .topnav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -3px;
+    height: 1px;
+    background: var(--marron);
+    transform: scaleX(0);
+    transition: transform .3s ease;
+    transform-origin: center;
+  }
+  .topnav .nav-link:hover { color: var(--marron); }
+  .topnav .nav-link:hover::after { transform: scaleX(1); }
+  .topnav .nav-link.is-active {
+    color: var(--marron);
+    font-weight: 500;
+  }
+  .topnav .nav-link.is-active::after { transform: scaleX(1); }
+
+  /* ===== Arrows & page counter ===== */
+  .nav-arrows {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+    z-index: 80;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .6s ease;
+  }
+  .nav-arrows.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .nav-arrow {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(139, 101, 85, .55);
+    background: rgba(250, 246, 239, 0.94);
+    color: var(--marron);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: none;
+    box-shadow: 0 2px 14px rgba(44, 31, 23, 0.08);
+    transition: background .3s ease, color .3s ease, border-color .3s ease, transform .3s ease;
+  }
+  .nav-arrow:hover {
+    background: var(--champagne-pale);
+    border-color: var(--marron);
+    color: var(--ivoire);
+    transform: scale(1.06);
+  }
+  .nav-arrow:disabled {
+    opacity: .3;
+    cursor: default;
+  }
+  .nav-arrow svg { width: 18px; height: 18px; }
+  .page-counter {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--marron);
+    letter-spacing: .25em;
+    min-width: 60px;
+    text-align: center;
+    padding: 4px 0;
+  }
+
+  /* ============================================================ */
+  /* COVER (full-viewport layer) */
+  /* ============================================================ */
+  .cover-page {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(232,213,176,.55) 0%, rgba(232,213,176,0) 70%),
+      linear-gradient(180deg, #F4E8CD 0%, #EFDFBE 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cover-frame {
+    /* Larger horizontal + vertical margins so the frame doesn't sit on top of
+       cover-est / cover-year (at top:42, left/right:50) or cover-foot (bottom:38). */
+    width: calc(100% - clamp(120px, 12vw, 220px));
+    height: calc(100% - clamp(140px, 16vh, 220px));
+    border: 1px solid rgba(139, 101, 85, .35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 5vh 6vw;
+    position: relative;
+  }
+  .cover-frame::before,
+  .cover-frame::after {
+    content: "";
+    position: absolute;
+    width: 42px; height: 42px;
+    border: 1px solid rgba(139, 101, 85, .25);
+  }
+  .cover-frame::before { top: 22px; left: 22px; border-right: none; border-bottom: none; }
+  .cover-frame::after  { bottom: 22px; right: 22px; border-left: none; border-top: none; }
+
+  .cover-small-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(14px, 1.05vw, 17px);
+    letter-spacing: .42em;
+    color: var(--marron);
+    text-transform: uppercase;
+    margin-bottom: clamp(28px, 3.4vh, 56px);
+  }
+  .cover-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(110px, 13vw, 240px);
+    color: var(--marron);
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: .01em;
+  }
+  .cover-ornament {
+    margin: clamp(28px, 3.4vh, 52px) auto clamp(20px, 2.4vh, 36px);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .cover-ornament .line {
+    width: clamp(80px, 9vw, 160px);
+    height: 1px;
+    background: var(--marron);
+    opacity: .55;
+  }
+  .cover-ornament .diamond {
+    width: 8px; height: 8px;
+    background: var(--marron);
+    transform: rotate(45deg);
+    opacity: .7;
+  }
+  .cover-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(22px, 1.9vw, 32px);
+    color: var(--ivoire-soft);
+    font-weight: 400;
+    max-width: 760px;
+    line-height: 1.5;
+    margin-top: 6px;
+  }
+  .cover-enter {
+    margin-top: clamp(48px, 5.2vh, 88px);
+    background: transparent;
+    border: 1px solid var(--marron);
+    color: var(--marron);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(15px, 1.1vw, 18px);
+    letter-spacing: .42em;
+    text-transform: uppercase;
+    padding: 16px 56px;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    transition: color .4s ease;
+  }
+  .cover-enter::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--champagne-pale);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform .5s var(--flip-ease);
+    z-index: -1;
+  }
+  .cover-enter:hover { color: var(--ivoire); }
+  .cover-enter:hover::before { transform: scaleX(1); }
+  .cover-enter span { position: relative; z-index: 1; }
+
+  .cover-quote {
+    margin-top: clamp(28px, 3.4vh, 52px);
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(28px, 2.6vw, 44px);
+    color: var(--marron);
+    line-height: 1.2;
+    font-weight: 400;
+    max-width: 720px;
+    text-align: center;
+  }
+
+  .cover-foot {
+    position: absolute;
+    bottom: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: .45em;
+    color: var(--marron-soft);
+    text-transform: uppercase;
+  }
+  .cover-year {
+    position: absolute;
+    top: 42px;
+    right: 50px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: .35em;
+    color: var(--marron-soft);
+  }
+  .cover-est {
+    position: absolute;
+    top: 42px;
+    left: 50px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: .35em;
+    color: var(--marron-soft);
+  }
+
+  /* ============================================================ */
+  /* HERO LAYER — full-viewport with translucent bg image */
+  /* ============================================================ */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .hero-bg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(250,246,239,.78) 0%, rgba(250,246,239,.55) 40%, rgba(250,246,239,.7) 100%);
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 7vh 8vw 18vh;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(14px, 1.05vw, 17px);
+    letter-spacing: .42em;
+    color: var(--marron);
+    text-transform: uppercase;
+    margin-bottom: clamp(24px, 3vh, 48px);
+  }
+  .hero-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(76px, 9vw, 168px);
+    line-height: 1.05;
+    color: var(--marron);
+    max-width: 16ch;
+    margin: 0 auto;
+    font-weight: 400;
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(22px, 1.9vw, 30px);
+    color: var(--ivoire-soft);
+    margin-top: clamp(28px, 3.4vh, 52px);
+    max-width: 64ch;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+  .hero-ornament {
+    margin: 36px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .hero-ornament .line {
+    width: 60px;
+    height: 1px;
+    background: var(--marron);
+    opacity: .5;
+  }
+  .hero-ornament svg { width: 22px; height: 22px; color: var(--marron); opacity: .8; }
+  .hero-cta {
+    margin-top: clamp(36px, 4.6vh, 72px);
+    background: transparent;
+    border: none;
+    color: var(--marron);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(17px, 1.25vw, 20px);
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    cursor: none;
+    padding: 8px 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+  }
+  .hero-cta::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -2px;
+    height: 1px;
+    background: var(--marron);
+    transform: scaleX(.5);
+    transform-origin: left;
+    transition: transform .4s ease;
+  }
+  .hero-cta:hover::after { transform: scaleX(1); }
+  .hero-cta .arrow {
+    transition: transform .3s ease;
+  }
+  .hero-cta:hover .arrow { transform: translateX(6px); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: clamp(40px, 5vh, 80px);
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: max-content;
+    max-width: calc(100vw - 8vw);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(60px, 6vw, 110px);
+    color: var(--marron);
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat .num {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(48px, 4vw, 72px);
+    line-height: 1;
+    color: var(--marron);
+  }
+  .hero-stat .lbl {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(13px, .95vw, 15px);
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--ivoire-soft);
+    margin-top: 8px;
+  }
+  .hero-stat-sep {
+    width: 1px;
+    background: var(--marron);
+    opacity: .3;
+  }
+
+  /* ============================================================ */
+  /* SERVICE SPREADS — image side + text side (each is its own bookpage) */
+  /* ============================================================ */
+  .bookpage.service-image-page {
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .service-img {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .service-img img.bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .service-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0) 65%, rgba(0,0,0,.25) 100%);
+  }
+  .service-img .img-caption {
+    position: absolute;
+    top: 4vh;
+    left: 3vw;
+    color: var(--creme);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(14px, 1vw, 17px);
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    opacity: .85;
+    z-index: 2;
+  }
+  .service-img .img-quote {
+    position: absolute;
+    bottom: 5vh;
+    left: 3vw;
+    right: 3vw;
+    color: var(--creme);
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(40px, 3.6vw, 64px);
+    line-height: 1.1;
+    z-index: 2;
+    max-width: 520px;
+  }
+
+  .bookpage.service-text-page {
+    background: var(--creme);
+    position: relative;
+  }
+  .service-body {
+    position: absolute;
+    inset: 0;
+    padding: clamp(80px, 9vh, 130px) clamp(40px, 5vw, 80px) clamp(40px, 5vh, 70px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .service-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(14px, 1.05vw, 17px);
+    letter-spacing: .35em;
+    color: var(--marron);
+    margin-bottom: clamp(28px, 3vh, 44px);
+  }
+  .service-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(56px, 6vw, 110px);
+    color: var(--marron);
+    line-height: 1;
+    margin-bottom: 14px;
+    font-weight: 400;
+  }
+  .service-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(18px, 1.45vw, 24px);
+    color: var(--ivoire-soft);
+    margin-bottom: clamp(24px, 3vh, 38px);
+    font-weight: 400;
+  }
+  .service-paragraph {
+    font-family: 'Lora', serif;
+    font-size: clamp(14px, 1.05vw, 17px);
+    line-height: 1.7;
+    color: var(--ivoire);
+    max-width: 42ch;
+    margin-bottom: clamp(24px, 3vh, 40px);
+  }
+  .service-list {
+    list-style: none;
+    margin-bottom: clamp(32px, 4vh, 52px);
+  }
+  .service-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 13px 0;
+    font-family: 'Lora', serif;
+    font-size: clamp(15px, 1.1vw, 17px);
+    color: var(--ivoire-soft);
+    line-height: 1.55;
+    border-bottom: 1px solid rgba(139, 101, 85, .15);
+  }
+  .service-list li:last-child { border-bottom: none; }
+  .service-list .bullet {
+    margin-top: 9px;
+    flex-shrink: 0;
+    color: var(--marron);
+  }
+  .service-list .bullet.dot {
+    width: 7px; height: 7px;
+    background: var(--marron);
+    border-radius: 50%;
+  }
+  .service-list .bullet svg { width: 16px; height: 16px; display: block; }
+  .service-list .label {
+    flex: 1;
+  }
+  .service-list .label strong {
+    font-weight: 500;
+    color: var(--ivoire);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(18px, 1.35vw, 22px);
+    letter-spacing: .02em;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .service-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 24px;
+    border-top: 1px solid rgba(139, 101, 85, .25);
+  }
+  .service-link {
+    background: transparent;
+    border: none;
+    color: var(--marron);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(15px, 1.15vw, 18px);
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    cursor: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0;
+    position: relative;
+  }
+  .service-link .arrow { transition: transform .3s ease; }
+  .service-link:hover .arrow { transform: translateX(6px); }
+  .service-badge {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(13px, .95vw, 15px);
+    color: var(--marron-soft);
+    letter-spacing: .3em;
+    text-transform: uppercase;
+  }
+
+  /* ============================================================ */
+  /* CONTACT SPREAD — header + process on left, form + info on right */
+  /* ============================================================ */
+  .bookpage.contact-left-page {
+    background: var(--creme);
+    position: relative;
+  }
+  .contact-left-inner {
+    position: absolute;
+    inset: 0;
+    padding: clamp(80px, 9vh, 130px) clamp(40px, 5vw, 80px) clamp(40px, 5vh, 70px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 3.6vh, 48px);
+  }
+  .bookpage.contact-right-page {
+    background: var(--creme);
+    position: relative;
+  }
+  .contact-right-inner {
+    position: absolute;
+    inset: 0;
+    padding: clamp(80px, 9vh, 130px) clamp(40px, 5vw, 80px) clamp(40px, 5vh, 70px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(28px, 3.4vh, 44px);
+  }
+  .contact-header {
+    text-align: center;
+  }
+  .contact-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(13px, 1vw, 16px);
+    letter-spacing: .42em;
+    text-transform: uppercase;
+    color: var(--marron);
+    margin-bottom: 16px;
+  }
+  .contact-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(48px, 5.2vw, 92px);
+    color: var(--marron);
+    line-height: 1;
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+  .contact-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(16px, 1.3vw, 22px);
+    color: var(--ivoire-soft);
+    font-weight: 400;
+  }
+
+  .process-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(20px, 2.4vh, 36px) clamp(24px, 2.6vw, 44px);
+    padding: clamp(20px, 2.6vh, 36px) 0;
+    border-top: 1px solid rgba(139, 101, 85, .25);
+    border-bottom: 1px solid rgba(139, 101, 85, .25);
+  }
+  .process-step {
+    text-align: center;
+    padding: 0 clamp(12px, 1.4vw, 24px);
+    position: relative;
+  }
+  .process-num {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(38px, 3.2vw, 56px);
+    color: var(--marron);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .process-icon {
+    width: clamp(34px, 2.6vw, 44px);
+    height: clamp(34px, 2.6vw, 44px);
+    margin: 0 auto 14px;
+    color: var(--marron);
+    opacity: .85;
+  }
+  .process-icon svg { width: 100%; height: 100%; }
+  .process-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(19px, 1.4vw, 23px);
+    color: var(--ivoire);
+    margin-bottom: 8px;
+  }
+  .process-desc {
+    font-family: 'Lora', serif;
+    font-size: clamp(13px, 1vw, 16px);
+    line-height: 1.6;
+    color: var(--ivoire-soft);
+  }
+
+  .contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(14px, 2vh, 24px) clamp(16px, 1.8vw, 28px);
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .field.full { grid-column: span 2; }
+  .field label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(12px, .9vw, 14px);
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--marron);
+  }
+  .field input,
+  .field textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(139, 101, 85, .4);
+    padding: 10px 2px;
+    font-family: 'Lora', serif;
+    font-size: clamp(16px, 1.15vw, 18px);
+    color: var(--ivoire);
+    outline: none;
+    transition: border-color .3s ease;
+    cursor: none;
+  }
+  .field input:focus,
+  .field textarea:focus { border-color: var(--marron); }
+  .field textarea { resize: none; min-height: 90px; }
+  .form-submit {
+    grid-column: span 2;
+    margin-top: 10px;
+    justify-self: start;
+    background: transparent;
+    border: 1px solid var(--marron);
+    color: var(--marron);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(14px, 1.05vw, 17px);
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    padding: 14px 44px;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    transition: color .3s ease;
+  }
+  .form-submit::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--champagne-pale);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .45s var(--flip-ease);
+    z-index: -1;
+  }
+  .form-submit:hover { color: var(--ivoire); }
+  .form-submit:hover::before { transform: scaleX(1); }
+
+  .contact-info {
+    background: var(--champagne-pale);
+    padding: clamp(28px, 2.6vw, 44px);
+    border: 1px solid rgba(139, 101, 85, .2);
+    position: relative;
+    align-self: start;
+  }
+  .contact-info::before {
+    content: "";
+    position: absolute;
+    top: -8px; right: -8px; bottom: -8px; left: -8px;
+    border: 1px solid rgba(139, 101, 85, .3);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .contact-info h4 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(34px, 2.8vw, 48px);
+    color: var(--marron);
+    margin-bottom: 18px;
+    font-weight: 400;
+  }
+  .contact-info .row {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(139, 101, 85, .2);
+    font-family: 'Lora', serif;
+    font-size: clamp(14px, 1.05vw, 17px);
+    color: var(--ivoire);
+    line-height: 1.55;
+  }
+  .contact-info .row:last-child { border-bottom: none; }
+  .contact-info .row .lbl {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(11px, .8vw, 13px);
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--marron);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .contact-quote {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(44px, 4.6vw, 76px);
+    color: var(--marron);
+    line-height: 1.15;
+    font-weight: 400;
+    margin: 8px 0 0;
+  }
+  .contact-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 18px;
+    border-top: 1px solid rgba(139, 101, 85, .2);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(12px, .9vw, 14px);
+    color: var(--marron-soft);
+    letter-spacing: .18em;
+    margin-top: auto;
+  }
+  .contact-footer .links {
+    display: flex;
+    gap: 22px;
+  }
+  .contact-footer a {
+    color: var(--marron-soft);
+    text-decoration: none;
+    transition: color .3s ease;
+    cursor: none;
+  }
+  .contact-footer a:hover { color: var(--marron); }
+
+  /* ===== Entry animations for text (sticky — once revealed stays visible) ===== */
+  .reveal { opacity: 0; }
+  .is-revealed .reveal {
+    animation: revealIn .9s cubic-bezier(.55, .02, .35, 1) both;
+  }
+  .is-revealed .reveal-1 { animation-delay: .15s; }
+  .is-revealed .reveal-2 { animation-delay: .3s; }
+  .is-revealed .reveal-3 { animation-delay: .45s; }
+  .is-revealed .reveal-4 { animation-delay: .6s; }
+  .is-revealed .reveal-5 { animation-delay: .75s; }
+  @keyframes revealIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Selection */
+  ::selection {
+    background: var(--champagne);
+    color: var(--marron);
+  }
+
+  /* Hint overlay */
+  .hint {
+    position: fixed;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12.5px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    opacity: .55;
+    pointer-events: none;
+    transition: opacity .6s ease;
+  }
+  .hint.hidden { opacity: 0; }
+  .hint .kbd {
+    display: inline-flex;
+    width: 22px; height: 22px;
+    align-items: center; justify-content: center;
+    border: 1px solid rgba(232,213,176,.4);
+    border-radius: 4px;
+    margin: 0 4px;
+    font-style: normal;
+  }
+
+  /* ── Correctifs téléphone (Synoûs, 26/11) : plus de textes qui se chevauchent ── */
+  @media (max-width: 600px) {
+    .cover-est, .cover-year, .cover-foot { display: none; }
+    /* Page de garde : le titre tient dans le cadre, tout respire */
+    .cover-frame { width: calc(100% - 36px); height: calc(100% - 56px); padding: 64px 22px 56px; }
+    .cover-small-label { font-size: 12px; letter-spacing: .3em; margin-bottom: 20px; }
+    .cover-title { font-size: 64px; line-height: 1.08; }
+    .cover-ornament { margin: 22px auto 16px; }
+    .cover-ornament .line { width: 64px; }
+    .cover-tagline { font-size: 19px; line-height: 1.5; }
+    .cover-enter { margin-top: 30px; display: inline-flex; align-items: center; justify-content: center;
+      line-height: 1; padding: 15px 34px 15px calc(34px + .42em); }
+    .cover-quote { margin-top: 24px; font-size: 1.05rem; line-height: 1.4; }
+    /* Haut de page : rien sous le menu ni sous les flèches, les chiffres à leur place */
+    .hero-content { padding: 84px 7vw 96px; justify-content: center; }
+    .hero-eyebrow { font-size: 12px; letter-spacing: .3em; margin-bottom: 16px; }
+    .hero-title { font-size: 46px; line-height: 1.12; }
+    .hero-ornament { margin-top: 18px; }
+    .hero-subtitle { font-size: 17px; line-height: 1.55; margin-top: 16px; }
+    .hero-cta { margin-top: 24px; font-size: 14px; letter-spacing: .26em; }
+    .hero-stats { position: static; margin: 40px auto 0; width: auto; max-width: 100%; gap: 16px; }
+    .hero-stat .num { font-size: 34px; }
+    .hero-stat .lbl { font-size: 10px; letter-spacing: .16em; margin-top: 6px; }
+    .hero-stat-sep { height: 38px; }
+    .hint { display: none; }   /* « naviguez avec les flèches du clavier » : inutile sur téléphone */
+    /* Menu : une ligne qui défile au doigt au lieu de déborder */
+    .topnav { top: 10px; left: 10px; right: 10px; transform: none; gap: 16px; padding: 9px 16px; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+    .topnav::-webkit-scrollbar { display: none; }
+    .topnav .brand { display: none; }
+    .topnav .nav-link { font-size: 13.5px; white-space: nowrap; flex-shrink: 0; }
+    /* Titre du héros : plus de place sous le menu */
+    .hero-title { font-size: clamp(46px, 13vw, 76px); }
+    .hero-content { padding-top: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Top navigation -->
+<nav class="topnav" id="topnav" aria-label="Menu principal">
+  <span class="brand">Lumière &amp; Vœux</span>
+  <button class="nav-link" data-goto="1">Accueil</button>
+  <button class="nav-link" data-goto="2">Traiteur</button>
+  <button class="nav-link" data-goto="3">Photographe</button>
+  <button class="nav-link" data-goto="4">DJ &amp; Musique</button>
+  <button class="nav-link" data-goto="5">Décoration</button>
+  <button class="nav-link" data-goto="6">Contact</button>
+</nav>
+
+<!-- Layer stage — 3 stacked full-viewport layers in 3D perspective context -->
+<div class="layer-stage">
+
+  <!-- BOOK LAYER (z-index 10, base) — StPageFlip lives here, services + contact only -->
+  <div class="layer layer-book" id="layerBook">
+    <div class="book-stage">
+      <div id="book">
+
+    <!-- ========================================== -->
+    <!-- TRAITEUR SPREAD (pages 0+1 in book) — image left, text right -->
+    <!-- ========================================== -->
+    <div class="bookpage service-image-page is-left">
+      <div class="service-img">
+        <img class="bg" src="public/traiteur.webp" alt="" decoding="async" fetchpriority="high" />
+        <span class="img-caption">— Le Festin —</span>
+        <p class="img-quote">Une table où l'on aime s'attarder…</p>
+      </div>
+    </div>
+    <div class="bookpage service-text-page is-right">
+      <div class="service-body">
+        <div>
+          <p class="service-number reveal reveal-1">02 &nbsp;/&nbsp; 06 &nbsp;·&nbsp; Service Gastronomique</p>
+          <h2 class="service-title reveal reveal-2">Le Traiteur</h2>
+          <p class="service-subtitle reveal reveal-3">Une gastronomie pensée pour vous, et pour vos invités</p>
+          <p class="service-paragraph reveal reveal-3">
+            Nous travaillons main dans la main avec des chefs étoilés et des artisans de bouche que nous connaissons depuis des années. Chaque menu est composé sur-mesure, dans le respect du terroir, de la saison et de votre histoire — pour que chaque assiette raconte un instant de votre célébration.
+          </p>
+          <ul class="service-list reveal reveal-4">
+            <li><span class="bullet dot"></span><span class="label"><strong>Menu sur-mesure</strong>Cocktail, dîner à six services, brunch du lendemain</span></li>
+            <li><span class="bullet dot"></span><span class="label"><strong>Accord mets &amp; vins</strong>Caves de domaines confidentiels, sommellerie incluse</span></li>
+            <li><span class="bullet dot"></span><span class="label"><strong>Service en salle discret</strong>Un maître d'hôtel pour dix convives</span></li>
+            <li><span class="bullet dot"></span><span class="label"><strong>Pâtisserie d'auteur</strong>Pièce montée contemporaine ou wedding cake signature</span></li>
+          </ul>
+        </div>
+        <div class="service-footer reveal reveal-5">
+          <span class="service-badge">Maison L. &amp; V.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PHOTOGRAPHE SPREAD (pages 5+6) — text left, image right -->
+    <!-- ========================================== -->
+    <div class="bookpage service-text-page is-left">
+      <div class="service-body">
+        <div>
+          <p class="service-number reveal reveal-1">03 &nbsp;/&nbsp; 06 &nbsp;·&nbsp; Capturer l'Émotion</p>
+          <h2 class="service-title reveal reveal-2">Le Photographe</h2>
+          <p class="service-subtitle reveal reveal-3">Une narration visuelle, jamais une mise en scène</p>
+          <p class="service-paragraph reveal reveal-3">
+            Notre photographe d'atelier travaille à la manière d'un reporter — discret, attentif, présent là où l'émotion se joue. Lumière naturelle, grain délicat, retouche pudique. Les images vous parviennent dans un album imprimé à la main, sur papier coton d'archive.
+          </p>
+          <ul class="service-list reveal reveal-4">
+            <li><span class="bullet dot"></span><span class="label"><strong>Reportage naturel</strong>Couverture de la préparation jusqu'à la dernière danse</span></li>
+            <li><span class="bullet dot"></span><span class="label"><strong>Séance couple en lumière dorée</strong>Une heure suspendue, juste avant le coucher du soleil</span></li>
+            <li><span class="bullet dot"></span><span class="label"><strong>Retouche artistique</strong>Travail colorimétrique sur chacune des images livrées</span></li>
+            <li><span class="bullet dot"></span><span class="label"><strong>Album relié main</strong>Papier coton 320 g, reliure cousue, étui en lin</span></li>
+          </ul>
+        </div>
+        <div class="service-footer reveal reveal-5">
+          <span class="service-badge">Atelier photographique</span>
+        </div>
+      </div>
+    </div>
+    <div class="bookpage service-image-page is-right">
+      <div class="service-img">
+        <img class="bg" src="public/photographe.webp" alt="" decoding="async" fetchpriority="high" />
+        <span class="img-caption">— L'Instant —</span>
+        <p class="img-quote">Ces regards qu'on ne refera jamais.</p>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- DJ SPREAD (pages 7+8) — image left, text right -->
+    <!-- ========================================== -->
+    <div class="bookpage service-image-page is-left">
+      <div class="service-img">
+        <img class="bg" src="public/dj-musique.webp" alt="" decoding="async" fetchpriority="high" />
+        <span class="img-caption">— L'Atmosphère —</span>
+        <p class="img-quote">Et la piste, alors, ne se vide plus.</p>
+      </div>
+    </div>
+    <div class="bookpage service-text-page is-right">
+      <div class="service-body">
+        <div>
+          <p class="service-number reveal reveal-1">04 &nbsp;/&nbsp; 06 &nbsp;·&nbsp; L'Ambiance Sonore</p>
+          <h2 class="service-title reveal reveal-2">DJ &amp; Musique</h2>
+          <p class="service-subtitle reveal reveal-3">L'art de tenir une soirée du premier verre jusqu'à l'aube</p>
+          <p class="service-paragraph reveal reveal-3">
+            Une playlist se construit longtemps avant le grand jour, autour d'un café et de vos souvenirs. Notre DJ résident lit la piste à l'instant, ajuste la dynamique heure par heure. Matériel haut de gamme, discret, intégré au décor.
+          </p>
+          <ul class="service-list reveal reveal-4">
+            <li><span class="bullet dot"></span><span class="label"><strong>Playlist sur-mesure</strong>Construite avec vous lors de deux entretiens dédiés</span></li>
+            <li><span class="bullet dot"></span><span class="label"><strong>Gestion heure par heure</strong>Cocktail, dîner, ouverture de bal, fin de nuit</span></li>
+            <li><span class="bullet dot"></span><span class="label"><strong>Musiciens live en option</strong>Cordes, jazz trio ou quatuor</span></li>
+            <li><span class="bullet dot"></span><span class="label"><strong>Équipement intégré</strong>Enceintes câblées en discrétion, lumières chaudes</span></li>
+          </ul>
+        </div>
+        <div class="service-footer reveal reveal-5">
+          <span class="service-badge">Résidence sonore</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- DÉCORATION SPREAD (pages 9+10) — text left, image right -->
+    <!-- ========================================== -->
+    <div class="bookpage service-text-page is-left">
+      <div class="service-body">
+        <div>
+          <p class="service-number reveal reveal-1">05 &nbsp;/&nbsp; 06 &nbsp;·&nbsp; Scénographie Florale</p>
+          <h2 class="service-title reveal reveal-2">Décoration de Salle</h2>
+          <p class="service-subtitle reveal reveal-3">L'écrin sur-mesure de votre célébration</p>
+          <p class="service-paragraph reveal reveal-3">
+            De la voûte florale de la cérémonie à la table d'honneur, nous concevons la scénographie complète de votre lieu. Fleurs fraîches travaillées en atelier, mobilier de prestige, art de la table millimétré.
+          </p>
+          <ul class="service-list reveal reveal-4">
+            <li><span class="bullet dot"></span><span class="label"><strong>Direction artistique</strong>Moodboard, palette, plans techniques par salle</span></li>
+            <li><span class="bullet dot"></span><span class="label"><strong>Fleurs fraîches d'atelier</strong>Saisonnières, locales, composées la veille</span></li>
+            <li><span class="bullet dot"></span><span class="label"><strong>Mobilier de prestige</strong>Pièces chinées, tables raffinées, assises confortables</span></li>
+            <li><span class="bullet dot"></span><span class="label"><strong>Art de la table</strong>Vaisselle, verrerie soufflée, calligraphie des marque-places</span></li>
+          </ul>
+        </div>
+        <div class="service-footer reveal reveal-5">
+          <span class="service-badge">Atelier scénographique</span>
+        </div>
+      </div>
+    </div>
+    <div class="bookpage service-image-page is-right">
+      <div class="service-img">
+        <img class="bg" src="public/decoration.webp" alt="" decoding="async" fetchpriority="high" />
+        <span class="img-caption">— La Scénographie —</span>
+        <p class="img-quote">Un lieu transfiguré, le temps d'un soir.</p>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CONTACT SPREAD (pages 11+12) — header+process left, form+info right -->
+    <!-- ========================================== -->
+    <div class="bookpage contact-left-page is-left">
+      <div class="contact-left-inner">
+        <header class="contact-header reveal reveal-1">
+          <p class="contact-eyebrow">06 &nbsp;/&nbsp; 06 &nbsp;·&nbsp; Premier Échange</p>
+          <h2 class="contact-title">Commençons à rêver ensemble</h2>
+          <p class="contact-subtitle">Quatre temps pour bâtir le plus beau jour de votre vie.</p>
+        </header>
+        <section class="process-row reveal reveal-2">
+          <div class="process-step">
+            <div class="process-num">i.</div>
+            <div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.86 19.86 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg></div>
+            <p class="process-title">Premier contact</p>
+            <p class="process-desc">Un échange découverte, par téléphone ou en visio.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-num">ii.</div>
+            <div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></div>
+            <p class="process-title">Vision &amp; Budget</p>
+            <p class="process-desc">Cahier des charges, palette, enveloppe budgétaire.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-num">iii.</div>
+            <div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></div>
+            <p class="process-title">Coordination</p>
+            <p class="process-desc">Sélection des prestataires, planning, suivi mensuel.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-num">iv.</div>
+            <div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3c1.6 3 4.2 4.8 7.4 4.8-3.2 0-5.8 1.6-7.4 4.8-1.6-3.2-4.2-4.8-7.4-4.8 3.2 0 5.8-1.8 7.4-4.8z"/><path d="M5 16h14"/><path d="M7 20h10"/></svg></div>
+            <p class="process-title">Le Grand Jour</p>
+            <p class="process-desc">Présence sur place, gestion intégrale.</p>
+          </div>
+        </section>
+        <footer class="contact-footer reveal reveal-3">
+          <span>© MMXXVI · Lumière &amp; Vœux</span>
+        </footer>
+      </div>
+    </div>
+    <div class="bookpage contact-right-page is-right">
+      <div class="contact-right-inner">
+        <aside class="contact-info reveal reveal-1">
+          <h4>Atelier</h4>
+          <div class="row"><span class="lbl">Adresse</span>14 rue des Saints-Pères<br />75006 Paris</div>
+          <div class="row"><span class="lbl">Téléphone</span>+33 (0)1 42 60 14 22</div>
+          <div class="row"><span class="lbl">Courrier</span>bonjour@lumiere-voeux.fr</div>
+          <div class="row"><span class="lbl">Rendez-vous</span>Sur invitation, du mardi au samedi</div>
+        </aside>
+        <form class="contact-form reveal reveal-2" onsubmit="event.preventDefault(); alert('Merci. Nous vous répondrons sous 48 heures.');">
+          <div class="field"><label for="prenom">Prénom</label><input id="prenom" type="text" placeholder="Eléonore" /></div>
+          <div class="field"><label for="nom">Nom</label><input id="nom" type="text" placeholder="de Saint-André" /></div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="vous@maison.fr" /></div>
+          <div class="field"><label for="date">Date</label><input id="date" type="text" placeholder="14 juin 2027" /></div>
+          <div class="field full"><label for="msg">Votre projet</label><textarea id="msg" placeholder="Le lieu rêvé, le nombre d'invités…"></textarea></div>
+          <button class="form-submit" type="submit">Envoyer la lettre</button>
+        </form>
+      </div>
+    </div>
+
+      </div>
+    </div>
+  </div><!-- /layer-book -->
+
+  <!-- HERO LAYER (z-index 20) — full-viewport, with translucent image bg -->
+  <div class="layer layer-hero" id="layerHero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=80" alt="" decoding="async" fetchpriority="high" />
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal reveal-1">Wedding Planner d'Exception</p>
+      <h1 class="hero-title reveal reveal-2">Votre plus beau jour, orchestré à la perfection</h1>
+      <div class="hero-ornament reveal reveal-3">
+        <span class="line"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M12 3c1.5 3 4 4.5 7 4.5-3 0-5.5 1.5-7 4.5-1.5-3-4-4.5-7-4.5 3 0 5.5-1.5 7-4.5z"/>
+          <path d="M12 12c1.5 3 4 4.5 7 4.5-3 0-5.5 1.5-7 4.5-1.5-3-4-4.5-7-4.5 3 0 5.5-1.5 7-4.5z"/>
+        </svg>
+        <span class="line"></span>
+      </div>
+      <p class="hero-subtitle reveal reveal-3">
+        Une maison parisienne dédiée aux mariages d'exception. Nous orchestrons chaque détail avec délicatesse — pour qu'il ne vous reste qu'à vivre votre histoire.
+      </p>
+      <button class="hero-cta reveal reveal-4" data-goto="2">
+        Nos services
+        <span class="arrow">→</span>
+      </button>
+      <div class="hero-stats reveal reveal-5">
+        <div class="hero-stat"><div class="num">240</div><div class="lbl">Unions célébrées</div></div>
+        <div class="hero-stat-sep"></div>
+        <div class="hero-stat"><div class="num">12</div><div class="lbl">Années d'artisanat</div></div>
+        <div class="hero-stat-sep"></div>
+        <div class="hero-stat"><div class="num">48</div><div class="lbl">Prestataires triés</div></div>
+      </div>
+    </div>
+  </div><!-- /layer-hero -->
+
+  <!-- COVER LAYER (z-index 30, on top initially) — full-viewport splash -->
+  <div class="layer layer-cover is-active is-revealed" id="layerCover">
+    <div class="cover-page">
+      <span class="cover-est">Maison fondée en MMXIV</span>
+      <span class="cover-year">Anno · 2026</span>
+
+      <div class="cover-frame">
+        <p class="cover-small-label reveal reveal-1">Wedding Atelier · Paris</p>
+        <h1 class="cover-title reveal reveal-2">Lumière <span style="font-size:.7em;">&amp;</span> Vœux</h1>
+        <div class="cover-ornament reveal reveal-3">
+          <span class="line"></span>
+          <span class="diamond"></span>
+          <span class="line"></span>
+        </div>
+        <p class="cover-tagline reveal reveal-4">
+          Chaque détail compte. Chaque instant mérite d'être parfait.
+        </p>
+        <button class="cover-enter reveal reveal-5" id="enterBtn"><span>Entrer</span></button>
+        <p class="cover-quote reveal reveal-5">« L'amour mérite le plus beau des cadres. »</p>
+      </div>
+
+      <span class="cover-foot">Carnet du Mariage · Volume I</span>
+    </div>
+  </div><!-- /layer-cover -->
+
+</div><!-- /layer-stage -->
+
+<!-- Arrows + page counter -->
+<div class="nav-arrows" id="navArrows">
+  <button class="nav-arrow" id="prevBtn" aria-label="Page précédente">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <span class="page-counter" id="pageCounter">01 / 07</span>
+  <button class="nav-arrow" id="nextBtn" aria-label="Page suivante">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+</div>
+
+<!-- Subtle hint -->
+<div class="hint" id="hint">
+  Naviguez avec <span class="kbd">←</span> <span class="kbd">→</span>
+</div>
+
+<script>
+(function() {
+  /* === Aggressively preload every section image up front. ===
+     StPageFlip in landscape mode positions pages off-screen until they're
+     about to be displayed; Chrome may defer loading background-images for
+     off-screen elements, which causes the flip to show blank paper until
+     the image lands. Forcing the browser to fetch + decode each image now
+     ensures they're in cache before any flip starts. */
+  const imgUrls = [
+    'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=80',
+    'public/traiteur.webp',
+    'public/photographe.webp',
+    'public/dj-musique.webp',
+    'public/decoration.webp'
+  ];
+  imgUrls.forEach(u => {
+    const i = new Image();
+    i.decoding = 'async';
+    i.src = u;
+    // .decode() forces the browser to fully decode the bitmap into GPU memory
+    if (i.decode) i.decode().catch(() => {});
+  });
+
+  const bookEl     = document.getElementById('book');
+  const bookpages  = document.querySelectorAll('.bookpage');
+  const layerCover = document.getElementById('layerCover');
+  const layerHero  = document.getElementById('layerHero');
+  const layerBook  = document.getElementById('layerBook');
+  const topnav     = document.getElementById('topnav');
+  const navArrows  = document.getElementById('navArrows');
+  const pageCounter= document.getElementById('pageCounter');
+  const prevBtn    = document.getElementById('prevBtn');
+  const nextBtn    = document.getElementById('nextBtn');
+  const hint       = document.getElementById('hint');
+  const cursorDot  = document.getElementById('cursorDot');
+  const cursorRing = document.getElementById('cursorRing');
+
+  /* Sections:
+       0 = Cover     (layerCover)
+       1 = Hero      (layerHero)
+       2 = Traiteur  (book pages 0+1)
+       3 = Photo     (book pages 2+3)
+       4 = DJ        (book pages 4+5)
+       5 = Déco      (book pages 6+7)
+       6 = Contact   (book pages 8+9)                                              */
+  const TOTAL_SECTIONS = 7;
+  const SECTION_TO_BOOK_PAGE = { 2:0, 3:2, 4:4, 5:6, 6:8 };
+  function bookPageToSection(p) {
+    if (p < 2)  return 2;
+    if (p < 4)  return 3;
+    if (p < 6)  return 4;
+    if (p < 8)  return 5;
+    return 6;
+  }
+  const LAYER_FLIP_DURATION = 900;
+
+  /* ===== Custom cursor ===== */
+  let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+  let rx = mx, ry = my;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursorDot.style.left = mx + 'px';
+    cursorDot.style.top  = my + 'px';
+  });
+  (function ringFollow() {
+    rx += (mx - rx) * 0.18;
+    ry += (my - ry) * 0.18;
+    cursorRing.style.left = rx + 'px';
+    cursorRing.style.top  = ry + 'px';
+    requestAnimationFrame(ringFollow);
+  })();
+  document.addEventListener('mouseleave', () => {
+    cursorDot.style.opacity = 0;
+    cursorRing.style.opacity = 0;
+  });
+  document.addEventListener('mouseenter', () => {
+    cursorDot.style.opacity = 1;
+    cursorRing.style.opacity = 0.55;
+  });
+  function setupHoverLinks() {
+    const sel = 'button, a, input, textarea, [data-goto]';
+    document.querySelectorAll(sel).forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('hover-link'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('hover-link'));
+    });
+  }
+  setupHoverLinks();
+
+  /* ===== Pre-render every bookpage to an image via html2canvas, then feed
+     those images to StPageFlip in canvas mode (loadFromImages). This sidesteps
+     the StPageFlip HTML-mode bugs: backward flips not rendering visibly, and
+     images decoding only after the flip lands. With images already rasterised
+     before any flip, the library's canvas engine draws them perfectly in both
+     directions. ===== */
+  let pageFlip = null;
+  let bookReady = false;
+  // Téléphone tenu à la verticale : une page à la fois, en pleine largeur (correctif Synoûs)
+  const PORTRAIT = window.innerWidth < 820 && window.innerHeight > window.innerWidth;
+  if (PORTRAIT) document.body.classList.add('book-portrait');
+  window.addEventListener('resize', () => {
+    const now = window.innerWidth < 820 && window.innerHeight > window.innerWidth;
+    if (now !== PORTRAIT) location.reload();
+  });
+  const bookReadyPromise = (async () => {
+    // Wait for fonts (Great Vibes, Cormorant Garamond, Lora) before snapshotting
+    if (document.fonts && document.fonts.ready) {
+      try { await document.fonts.ready; } catch (_) {}
+    }
+    // Wait for every <img> inside the book + hero to finish loading + decoding
+    const imgs = document.querySelectorAll('#book img, .layer-hero img');
+    await Promise.all(Array.from(imgs).map(img => {
+      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+      return new Promise(r => {
+        img.addEventListener('load',  r, { once: true });
+        img.addEventListener('error', r, { once: true });
+      });
+    }));
+
+    const pageW = PORTRAIT ? window.innerWidth : Math.round(window.innerWidth / 2);
+    let pageH = window.innerHeight;
+
+    // Force layer-book into the layout (visibility:hidden hides without removing
+    // box, but we need the bookpages to be sized correctly for html2canvas).
+    layerBook.style.visibility = 'visible';
+    layerBook.style.opacity = '0';
+    layerBook.style.pointerEvents = 'none';
+
+    // Override .reveal opacity so the snapshot captures the final state
+    // (otherwise we'd capture opacity 0 because the reveal animation hasn't run).
+    const fix = document.createElement('style');
+    fix.textContent = '.bookpage .reveal { opacity: 1 !important; animation: none !important; transform: none !important; }';
+    document.head.appendChild(fix);
+
+    // Apply explicit page dimensions to each bookpage for the render
+    bookpages.forEach(bp => {
+      bp.style.width = pageW + 'px';
+      bp.style.height = pageH + 'px';
+      bp.style.position = 'absolute';
+      bp.style.top = '0';
+      bp.style.left = '0';
+    });
+
+    // Wait two frames so layout settles
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+    // Téléphone à la verticale : chaque page prend la hauteur de son contenu (le plus long),
+    // on la fait défiler au lieu de couper le texte (correctif Synoûs)
+    if (PORTRAIT) {
+      document.documentElement.style.setProperty('--vh-px', window.innerHeight + 'px');
+      let need = pageH;
+      bookpages.forEach(bp => {
+        bp.querySelectorAll('.service-body, .contact-left-inner, .contact-right-inner').forEach(el => {
+          need = Math.max(need, el.scrollHeight);
+        });
+      });
+      pageH = Math.ceil(need);
+      bookpages.forEach(bp => { bp.style.height = pageH + 'px'; });
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    }
+
+    // Render each bookpage to a data URL.
+    // scale: 2.5 supersamples the rasterization so text + decorative borders
+    // stay crisp when scaled to viewport size. PNG for the canvas output keeps
+    // text edges sharp (JPEG introduces chroma compression on small strokes).
+    // ignoreElements: skip the .contact-form so it can be overlaid as live HTML
+    // afterwards — that's what makes the form actually interactive.
+    const renderScale = PORTRAIT ? Math.min(Math.max(window.devicePixelRatio || 2, 2), 2.5) : 2.5;
+    const dataUrls = [];
+    for (const bp of bookpages) {
+      const canvas = await html2canvas(bp, {
+        width: pageW,
+        height: pageH,
+        backgroundColor: '#FAF6EF',
+        useCORS: true,
+        allowTaint: false,
+        scale: renderScale,
+        logging: false,
+        imageTimeout: 0,
+        letterRendering: true,
+        ignoreElements: (el) => el.classList && el.classList.contains('contact-form')
+      });
+      dataUrls.push(canvas.toDataURL('image/png'));
+    }
+
+    // Clone the live contact-right-inner (info + form + footer) into an
+    // overlay. The info card and footer are kept as invisible layout spacers
+    // so the form sits at its natural flex-flow y position — perfectly aligned
+    // with the empty form area in the rendered image (since we skipped the
+    // form during html2canvas via ignoreElements).
+    const contactRightBp = Array.from(bookpages).find(bp => bp.classList.contains('contact-right-page'));
+    const innerEl = contactRightBp && contactRightBp.querySelector('.contact-right-inner');
+    if (innerEl) {
+      const overlay = document.createElement('div');
+      overlay.className = 'contact-form-overlay';
+      overlay.id = 'contactFormOverlay';
+
+      const innerClone = innerEl.cloneNode(true);
+      // Strip .reveal* from every node in the clone so nothing is forced
+      // invisible by the global .reveal opacity-0 baseline.
+      const stripReveal = (el) => el.classList && el.classList.remove(
+        'reveal','reveal-1','reveal-2','reveal-3','reveal-4','reveal-5'
+      );
+      stripReveal(innerClone);
+      innerClone.querySelectorAll('*').forEach(stripReveal);
+      // Re-attach the submit handler on the cloned form (cloneNode doesn't copy listeners)
+      const clonedForm = innerClone.querySelector('.contact-form');
+      if (clonedForm) {
+        clonedForm.addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          alert('Merci. Nous vous répondrons sous 48 heures.');
+        });
+      }
+
+      overlay.appendChild(innerClone);
+      if (PORTRAIT) { overlay.style.height = pageH + 'px'; layerBook.querySelector('.book-stage').appendChild(overlay); }
+      else layerBook.appendChild(overlay);
+    }
+
+    // Restore styles + clean up
+    fix.remove();
+    layerBook.style.visibility = '';
+    layerBook.style.opacity = '';
+    layerBook.style.pointerEvents = '';
+    bookpages.forEach(bp => {
+      bp.style.width = '';
+      bp.style.height = '';
+      bp.style.position = '';
+      bp.style.top = '';
+      bp.style.left = '';
+      bp.remove(); // free the DOM — StPageFlip now owns #book entirely
+    });
+
+    // Initialize StPageFlip in canvas mode with the pre-rendered images
+    pageFlip = new St.PageFlip(bookEl, {
+      width:  pageW,
+      height: pageH,
+      size:   PORTRAIT ? 'fixed' : 'stretch',
+      minWidth:  320,
+      minHeight: 480,
+      maxWidth:  1800,
+      maxHeight: 2000,
+      maxShadowOpacity: 0.5,
+      showCover: false,
+      mobileScrollSupport: PORTRAIT,
+      useMouseEvents: !PORTRAIT,
+      usePortrait: PORTRAIT,
+      drawShadow: true,
+      flippingTime: 850,
+      autoSize: true,
+      startZIndex: 0,
+      swipeDistance: 30
+    });
+    pageFlip.loadFromImages(dataUrls);
+
+    pageFlip.on('flip', (e) => {
+      const newPage = e.data;
+
+      const newSection = bookPageToSection(newPage);
+      if (newSection !== currentSection) currentSection = newSection;
+      updateChrome(currentSection);
+      updateContactOverlay();
+    });
+    // Hide the form when the user starts dragging a page corner; show again
+    // when the new spread has settled. 'read' is StPageFlip's idle state.
+    pageFlip.on('changeState', (e) => {
+      const overlay = document.getElementById('contactFormOverlay');
+      if (!overlay) return;
+      if (e.data === 'read') {
+        updateContactOverlay();
+      } else if (e.data === 'user_fold' || e.data === 'fold_corner' || e.data === 'flipping') {
+        overlay.classList.remove('is-visible');
+      }
+    });
+
+    bookReady = true;
+    updateContactOverlay();
+  })().catch(err => { console.error('Book render failed:', err); });
+
+  // Téléphone : défilement seulement sur les pages de texte, retour en haut à chaque nouvelle page
+  let lastScrollPage = -1;
+  function syncPageScroll() {
+    if (!PORTRAIT || !pageFlip) return;
+    const st = layerBook.querySelector('.book-stage');
+    const i = pageFlip.getCurrentPageIndex();
+    if (!st || i === lastScrollPage) return;
+    lastScrollPage = i;
+    st.scrollTop = 0;
+    st.style.overflowY = (bookpages[i] && bookpages[i].classList.contains('service-image-page')) ? 'hidden' : 'auto';
+  }
+  function updateContactOverlay() {
+    syncPageScroll();
+    const overlay = document.getElementById('contactFormOverlay');
+    if (!overlay) return;
+    const show = currentSection === 6 && !busy && bookReady && layerBook.classList.contains('is-active')
+      && (!PORTRAIT || (pageFlip && pageFlip.getCurrentPageIndex() === pageFlip.getPageCount() - 1));
+    overlay.classList.toggle('is-visible', show);
+  }
+
+  /* ===== Chrome state ===== */
+  let currentSection = 0;
+  let busy = false;
+
+  function updateChrome(section) {
+    pageCounter.textContent = String(section + 1).padStart(2,'0') + ' / ' + String(TOTAL_SECTIONS).padStart(2,'0');
+    prevBtn.disabled = section === 0;
+    nextBtn.disabled = section === TOTAL_SECTIONS - 1
+      && !(PORTRAIT && pageFlip && pageFlip.getCurrentPageIndex() < pageFlip.getPageCount() - 1);
+
+    if (section >= 1) {
+      topnav.classList.add('visible');
+      navArrows.classList.add('visible');
+    } else {
+      topnav.classList.remove('visible');
+      navArrows.classList.remove('visible');
+    }
+
+    document.querySelectorAll('.topnav .nav-link').forEach(l => {
+      l.classList.toggle('is-active', Number(l.dataset.goto) === section);
+    });
+
+    if (section > 0) hint.classList.add('hidden');
+  }
+
+  /* ===== Layer flip helpers (custom whole-page flip via rotateY) ===== */
+  function flipLayerOut(layer, onDone) {
+    layer.classList.add('is-flipping');
+    requestAnimationFrame(() => {
+      layer.style.transform = 'rotateY(-180deg)';
+    });
+    setTimeout(() => {
+      layer.classList.remove('is-active', 'is-flipping');
+      layer.style.transform = '';
+      if (onDone) onDone();
+    }, LAYER_FLIP_DURATION);
+  }
+  function flipLayerIn(layer, onDone) {
+    layer.classList.add('is-active');
+    layer.style.transform = 'rotateY(-180deg)';
+    // Force reflow so the starting transform sticks before transition kicks in
+    void layer.offsetWidth;
+    layer.classList.add('is-flipping');
+    requestAnimationFrame(() => {
+      layer.style.transform = 'rotateY(0deg)';
+    });
+    setTimeout(() => {
+      layer.classList.remove('is-flipping');
+      layer.style.transform = '';
+      if (onDone) onDone();
+    }, LAYER_FLIP_DURATION);
+  }
+
+  /* ===== Master navigation =====
+     Bookpages are pre-rendered to images, so we just wait on bookReadyPromise
+     before any operation that touches the StPageFlip instance. */
+  async function gotoSection(target) {
+    if (busy || target === currentSection || target < 0 || target >= TOTAL_SECTIONS) return;
+    const prev = currentSection;
+    busy = true;
+
+    // COVER ↔ HERO (custom layer-rotation flip)
+    if (prev === 0 && target === 1) {
+      layerHero.classList.add('is-active', 'is-revealed');
+      flipLayerOut(layerCover, () => { currentSection = 1; updateChrome(1); busy = false; updateContactOverlay(); });
+      return;
+    }
+    if (prev === 1 && target === 0) {
+      flipLayerIn(layerCover, () => {
+        layerHero.classList.remove('is-active');
+        currentSection = 0; updateChrome(0); busy = false; updateContactOverlay();
+      });
+      return;
+    }
+
+    // HERO → BOOK (target = 2..6)
+    if (prev === 1 && target >= 2) {
+      await bookReadyPromise;
+      layerBook.classList.add('is-active');
+      pageFlip.turnToPage(SECTION_TO_BOOK_PAGE[target]);
+      flipLayerOut(layerHero, () => { currentSection = target; updateChrome(target); busy = false; updateContactOverlay(); });
+      return;
+    }
+
+    // BOOK → HERO
+    if (prev >= 2 && target === 1) {
+      flipLayerIn(layerHero, () => {
+        layerBook.classList.remove('is-active');
+        currentSection = 1; updateChrome(1); busy = false; updateContactOverlay();
+      });
+      return;
+    }
+
+    // BOOK → BOOK (internal flip via StPageFlip canvas engine)
+    if (prev >= 2 && target >= 2) {
+      await bookReadyPromise;
+      if (!PORTRAIT && target === prev - 1)      pageFlip.flipPrev();
+      else if (!PORTRAIT && target === prev + 1) pageFlip.flipNext();
+      else                          pageFlip.flip(SECTION_TO_BOOK_PAGE[target]);
+      setTimeout(() => { busy = false; updateContactOverlay(); }, 900);
+      return;
+    }
+
+    // COVER → BOOK direct — chain through hero
+    if (prev === 0 && target >= 2) {
+      await bookReadyPromise;
+      layerHero.classList.add('is-active', 'is-revealed');
+      layerBook.classList.add('is-active');
+      pageFlip.turnToPage(SECTION_TO_BOOK_PAGE[target]);
+      flipLayerOut(layerCover, () => {
+        flipLayerOut(layerHero, () => { currentSection = target; updateChrome(target); busy = false; updateContactOverlay(); });
+      });
+      return;
+    }
+
+    busy = false;
+    updateContactOverlay();
+  }
+
+  /* ===== Wire navigation triggers ===== */
+  document.querySelectorAll('.topnav [data-goto], .hero-cta[data-goto], .service-link[data-goto]').forEach(el => {
+    el.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const idx = Number(el.dataset.goto);
+      if (!Number.isNaN(idx)) gotoSection(idx);
+    });
+  });
+
+  document.getElementById('enterBtn').addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    gotoSection(1);
+  });
+  function portraitStep(dir) {
+    if (!PORTRAIT || currentSection < 2 || !pageFlip || busy) return false;
+    const p = pageFlip.getCurrentPageIndex(), last = pageFlip.getPageCount() - 1;
+    if (dir > 0 && p < last) { pageFlip.flipNext(); return true; }
+    if (dir < 0 && p > 0) { pageFlip.flipPrev(); return true; }
+    return false;
+  }
+  prevBtn.addEventListener('click', () => {
+    if (portraitStep(-1)) return;
+    if (currentSection === 0) return;
+    gotoSection(currentSection - 1);
+  });
+  nextBtn.addEventListener('click', () => {
+    if (portraitStep(1)) return;
+    if (currentSection === TOTAL_SECTIONS - 1) return;
+    gotoSection(currentSection + 1);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { if (!portraitStep(1) && currentSection < TOTAL_SECTIONS - 1) gotoSection(currentSection + 1); }
+    else if (e.key === 'ArrowLeft') { if (!portraitStep(-1) && currentSection > 0) gotoSection(currentSection - 1); }
+  });
+
+  /* ===== Initial state ===== */
+  updateChrome(0);
+  // Cover is already .is-active + .is-revealed in HTML; reveals start animating on load.
+  setTimeout(() => { if (currentSection === 0) hint.classList.remove('hidden'); }, 1200);
+})();
+</script>
+
+</body>
+</html>

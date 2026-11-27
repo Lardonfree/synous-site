@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_1" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1408 768">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#Dégradé_sans_nom_135);
+      }
+
+      .cls-2 {
+        filter: url(#drop-shadow-1);
+        opacity: .57;
+      }
+
+      .cls-3 {
+        fill: url(#Dégradé_sans_nom_184);
+      }
+
+      .cls-4 {
+        fill: none;
+      }
+
+      .cls-5 {
+        fill: url(#Dégradé_sans_nom_46);
+      }
+    </style>
+    <filter id="drop-shadow-1" x="436" y="-10" width="390" height="434" filterUnits="userSpaceOnUse">
+      <feOffset dx="12" dy="12"/>
+      <feGaussianBlur result="blur" stdDeviation="10"/>
+      <feFlood flood-color="#000" flood-opacity="1"/>
+      <feComposite in2="blur" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <linearGradient id="Dégradé_sans_nom_46" data-name="Dégradé sans nom 46" x1="748.95" y1="108.82" x2="748.95" y2="213.41" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#320090"/>
+      <stop offset=".22" stop-color="#340291"/>
+      <stop offset=".36" stop-color="#3a0b94"/>
+      <stop offset=".47" stop-color="#46199b"/>
+      <stop offset=".57" stop-color="#572ea4"/>
+      <stop offset=".66" stop-color="#6c48af"/>
+      <stop offset=".75" stop-color="#8669bd"/>
+      <stop offset=".83" stop-color="#a590ce"/>
+      <stop offset=".91" stop-color="#cabde2"/>
+      <stop offset=".98" stop-color="#f1eef7"/>
+      <stop offset="1" stop-color="#fff"/>
+      <stop offset="1" stop-color="#eeeaf6"/>
+    </linearGradient>
+    <linearGradient id="Dégradé_sans_nom_184" data-name="Dégradé sans nom 184" x1="508.84" y1="249.97" x2="763.48" y2="-4.67" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000"/>
+      <stop offset=".06" stop-color="#0c0025"/>
+      <stop offset=".14" stop-color="#1c0052"/>
+      <stop offset=".21" stop-color="#280074"/>
+      <stop offset=".27" stop-color="#2f0088"/>
+      <stop offset=".31" stop-color="#320090"/>
+      <stop offset=".42" stop-color="#340391"/>
+      <stop offset=".5" stop-color="#3c0c95"/>
+      <stop offset=".58" stop-color="#491c9c"/>
+      <stop offset=".65" stop-color="#5b33a6"/>
+      <stop offset=".71" stop-color="#7351b3"/>
+      <stop offset=".78" stop-color="#9075c3"/>
+      <stop offset=".84" stop-color="#b3a0d5"/>
+      <stop offset=".9" stop-color="#dad1eb"/>
+      <stop offset=".95" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="Dégradé_sans_nom_135" data-name="Dégradé sans nom 135" x1="602.31" y1="381.15" x2="602.31" y2="218.28" gradientUnits="userSpaceOnUse">
+      <stop offset=".01" stop-color="#fff"/>
+      <stop offset=".05" stop-color="#dbd2eb"/>
+      <stop offset=".09" stop-color="#b3a1d6"/>
+      <stop offset=".14" stop-color="#9176c3"/>
+      <stop offset=".19" stop-color="#7351b3"/>
+      <stop offset=".24" stop-color="#5b33a6"/>
+      <stop offset=".29" stop-color="#491c9c"/>
+      <stop offset=".35" stop-color="#3c0c95"/>
+      <stop offset=".42" stop-color="#340391"/>
+      <stop offset=".5" stop-color="#320090"/>
+      <stop offset=".56" stop-color="#2f0089"/>
+      <stop offset=".64" stop-color="#290078"/>
+      <stop offset=".73" stop-color="#20005c"/>
+      <stop offset=".83" stop-color="#120035"/>
+      <stop offset=".93" stop-color="#010003"/>
+      <stop offset=".94" stop-color="#000"/>
+    </linearGradient>
+  </defs>
+  <g id="S1" class="cls-2">
+    <g>
+      <polygon class="cls-5" points="783.55 147.39 783.55 189.23 749.19 213.41 714.35 188.9 714.35 108.82 783.55 147.39"/>
+      <polygon class="cls-4" points="783.55 147.39 783.55 189.23 749.19 213.41 714.35 188.9 714.35 108.82 783.55 147.39"/>
+    </g>
+    <g>
+      <polygon class="cls-3" points="783.6 71.15 783.55 71.22 783.55 147.39 714.35 108.82 671.22 84.77 522.05 170.5 522.42 218.28 522.98 289.33 455.02 251.82 455.01 251.82 454.08 132.6 670.61 8.15 783.6 71.15"/>
+      <polygon class="cls-4" points="783.6 71.15 783.55 71.22 783.55 147.39 714.35 108.82 671.22 84.77 522.05 170.5 522.42 218.28 522.98 289.33 455.02 251.82 455.01 251.82 454.08 132.6 670.61 8.15 783.6 71.15"/>
+    </g>
+    <g>
+      <polygon class="cls-1" points="681.64 361.88 650.63 381.15 619.19 361.6 619.19 342.12 523.53 289.33 522.98 218.28 523.3 218.28 567.31 242.21 567.31 242.22 620.47 271.13 681.41 304.28 681.41 361.6 681.64 361.88"/>
+      <polygon class="cls-4" points="681.64 361.88 650.63 381.15 619.19 361.6 619.19 342.12 523.53 289.33 522.98 218.28 523.3 218.28 567.31 242.21 567.31 242.22 620.47 271.13 681.41 304.28 681.41 361.6 681.64 361.88"/>
+    </g>
+  </g>
+</svg>
