@@ -162,3 +162,19 @@ t("sites.sub2", "Site sur-mesure, fiche Google, avis clients : un seul interlocu
 t("works.sub2", "Quatre sites de démonstration conçus par Synoûs : ces marques sont fictives. Les sites de nos clients les rejoindront, avec leur accord.",
   "Vier demonstratiewebsites ontworpen door Synoûs: deze merken zijn fictief. De websites van onze klanten volgen, met hun toestemming.",
   "Four demonstration websites designed by Synoûs: these brands are fictional. Our clients' websites will join them, with their consent.")
+
+# ── Vidéos des sites pilotes (lecteur : langue du site, format de l'appareil) ──
+t("pil.label", "En vidéo", "In beeld", "On video")
+t("pil.h", "Voyez ce que ça donne.", "Zie hoe het eruitziet.", "See it in action.")
+t("pil.sub", "Des sites de démonstration conçus par Synoûs, filmés tels quels. Choisissez votre métier.",
+  "Demowebsites ontworpen door Synoûs, gefilmd zoals ze zijn. Kies uw vak.",
+  "Demo websites designed by Synoûs, filmed as they are. Pick your trade.")
+t("pil.tabs", "Choisir une vidéo", "Kies een video", "Choose a video")
+t("pil.resto", "Restaurateurs", "Horeca", "Restaurants")
+t("pil.commerce", "Commerçants", "Winkels", "Shops")
+t("pil.artisan", "Artisans", "Vakmensen", "Craftspeople")
+t("pil.resto.cap", "Restaurant fictif · site de démonstration", "Fictief restaurant · demowebsite", "Fictional restaurant · demo website")
+t("pil.commerce.cap", "Épicerie fictive · site de démonstration", "Fictieve delicatessenzaak · demowebsite", "Fictional delicatessen · demo website")
+t("pil.artisan.cap", "Atelier fictif · site de démonstration", "Fictief atelier · demowebsite", "Fictional workshop · demo website")
+t("pil.play", "Lire la vidéo", "Video afspelen", "Play video")
+t("works.videos", "Voir les sites en vidéo", "Bekijk de websites in beeld", "Watch the websites in action")

@@ -11,7 +11,7 @@ Générateur du site Synoûs (pages statiques, 3 langues).
 - En-tête et pied de page communs : _src/partials/.
 Chaque page générée est écrite à son adresse (ex. /creation-site-web/index.html).
 """
-import glob, html, importlib.util, json, os, re, sys
+import glob, html, importlib.util, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "_src")
@@ -59,9 +59,60 @@ SECTIONS = ("home", "site", "services", "about", "contact")
 CSP = ("default-src 'self'; "
        "script-src 'self' 'unsafe-inline' https://js.hcaptcha.com https://*.hcaptcha.com; "
        "style-src 'self' 'unsafe-inline' https://*.hcaptcha.com; "
-       "font-src 'self'; img-src 'self' data: https:; "
+       "font-src 'self'; img-src 'self' data: https:; media-src 'self' https://synous-videos.netlify.app; "
        "connect-src 'self' https://hcaptcha.com https://*.hcaptcha.com; "
        "frame-src https://*.hcaptcha.com https://www.youtube-nocookie.com https://player.vimeo.com")
+
+# ── Vidéos des sites pilotes (page Création de site web) ──────────
+# Fichiers préparés par Videos-G-Fontaine-Solutions/studio/montage/versions_web.py :
+# assets/video/<id>-<16x9|9x16>-<fr|nl|en>.mp4 + image d'affiche .webp. Un pilote n'apparaît que si sa version
+# française existe dans les deux formats ; data-langs liste les langues complètes (sinon le lecteur reste en français).
+PILOTES = [  # id, métier (clés pil.<métier>), nom affiché
+    ("latre-noir", "resto", "L’Âtre Noir"),
+    ("comptoir-rempart", "commerce", "Le Comptoir du Rempart"),
+    ("bois-dormant", "artisan", "Le Bois Dormant"),
+]
+ICONES_METIER = {"resto": "utensils", "commerce": "store", "artisan": "hammer"}
+VIDEO_DIR = os.path.join(ROOT, "assets", "video")   # copie locale, hors dépôt Git (.gitignore)
+# Les vidéos sont servies par un site Netlify à part (synous-videos), mis en ligne avec :
+#   netlify deploy --prod --dir assets/video --site synous-videos
+# Test local avec les fichiers locaux : SYNOUS_VIDEO_BASE=/assets/video/ python _src/build.py
+VIDEO_BASE = os.environ.get("SYNOUS_VIDEO_BASE", "https://synous-videos.netlify.app/")
+
+def _video_ok(vid, lang):
+    return all(os.path.exists(os.path.join(VIDEO_DIR, "%s-%s-%s.%s" % (vid, f, lang, ext)))
+               for f in ("16x9", "9x16") for ext in ("mp4", "webp"))
+
+def _duree(fichier):
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", fichier],
+                             capture_output=True, text=True).stdout
+        s = round(float(out))
+        return "%d:%02d" % (s // 60, s % 60)
+    except Exception:
+        return ""
+
+def pilotes_html():
+    dispo = [p for p in PILOTES if _video_ok(p[0], "fr")]
+    if not dispo:
+        return ""
+    tabs, lecteurs = [], []
+    for i, (vid, metier, nom) in enumerate(dispo):
+        on = i == 0
+        langs = ",".join(l for l in ("fr", "nl", "en") if _video_ok(vid, l))
+        duree = _duree(os.path.join(VIDEO_DIR, "%s-16x9-fr.mp4" % vid))
+        tabs.append('<button class="vtab%s" type="button" role="tab" aria-selected="%s" aria-controls="v-%s" data-v="%s">'
+                    '<i data-lucide="%s"></i><span data-i18n="pil.%s"></span></button>'
+                    % (" active" if on else "", "true" if on else "false", vid, vid, ICONES_METIER[metier], metier))
+        lecteurs.append('<div class="vplayer" id="v-%s" role="tabpanel" data-v="%s" data-base="%s" data-langs="%s"%s>\n'
+                        '    <div class="vframe"><video playsinline preload="none"></video>'
+                        '<button class="vplay" type="button" data-i18n-aria="pil.play"><span class="vplay-ico">'
+                        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>%s</button></div>\n'
+                        '    <p class="vcap"><b>%s</b><span data-i18n="pil.%s.cap"></span></p>\n  </div>'
+                        % (vid, vid, VIDEO_BASE, langs, "" if on else " hidden",
+                           ('<span class="vdur">%s</span>' % duree) if duree else "", nom, metier))
+    return ('<div class="vtabs" role="tablist" data-i18n-aria="pil.tabs">%s</div>\n  %s'
+            % ("".join(tabs), "\n  ".join(lecteurs)))
 
 def read(*p):
     with open(os.path.join(SRC, *p), encoding="utf-8") as fh:
@@ -129,6 +180,12 @@ for pid, src, path, section in PAGES:
                     '<span data-i18n="works.demo"></span></a>' % slug)
         return ""
     body = re.sub(r"<!--DEMO:([a-z0-9-]+)-->", demo, body)
+    if "<!--PILOTES-->" in body:
+        pil = pilotes_html()
+        if pil:
+            body = body.replace("<!--PILOTES-->", pil)
+        else:  # aucune vidéo prête : pas de section vide
+            body = re.sub(r'<!-- EN VIDÉO.*?</section>\s*', "", body, flags=re.S)
     page = head + '<body data-page="%s">\n' % pid + header + body + footer_tpl + "</body>\n</html>\n"
     page = fill(page)
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path != "/" else os.path.join(ROOT, "index.html")

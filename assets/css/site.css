@@ -765,6 +765,7 @@ section[id],article[id],.ls{scroll-margin-top:calc(var(--navh) + 14px)}
 .shw-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 30px;flex-wrap:wrap}
 .shw-head .ssub{margin-bottom:40px}
 .shw-all{margin-bottom:44px}
+.shw-links{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:44px}
 .shw-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 28px}
 .shw-card{grid-column:span 6;display:flex;flex-direction:column;text-decoration:none;color:inherit;perspective:1400px}
 .shw-card:nth-child(1),.shw-card:nth-child(4){grid-column:span 7}
@@ -998,3 +999,33 @@ section[id],article[id],.ls{scroll-margin-top:calc(var(--navh) + 14px)}
   .qz-res .hero-btns{justify-content:center}
   .qz-a{min-width:0;flex:1}
 }
+
+/* ── VIDÉOS DES SITES PILOTES (Création de site web) ──
+   .vplayer.v = téléphone : film vertical, hauteur limitée à l'écran (bandes sur les côtés si on tourne le téléphone). */
+.vtabs{display:flex;flex-wrap:wrap;gap:10px;margin:-14px 0 26px}
+.vtab{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:50px;border:1px solid var(--bs);background:rgba(184,184,184,.06);color:var(--ss);font:500 .9rem 'Space Grotesk',sans-serif;cursor:pointer;transition:background .25s,border-color .25s,color .25s,box-shadow .25s}
+.vtab .lucide{width:16px;height:16px}
+.vtab:hover{border-color:var(--mauve-lt);color:var(--mauve-lt)}
+.vtab.active{background:var(--mauve);border-color:var(--mauve);color:#fff;box-shadow:0 4px 22px var(--mauve-glow)}
+.vtab:focus-visible,.vplay:focus-visible{outline:2px solid var(--mauve-lt);outline-offset:3px}
+.vplayer[hidden]{display:none}
+.vplayer{animation:vIn .45s cubic-bezier(.22,1,.36,1)}
+@keyframes vIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.vframe{position:relative;width:100%;max-width:1040px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(184,184,184,.16);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(124,58,237,.08)}
+.vplayer.v .vframe{aspect-ratio:9/16;width:min(100%,calc(82svh * 9 / 16));margin-inline:auto;border-radius:18px}
+.vframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.vplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:none;cursor:pointer;background:radial-gradient(circle at 50% 50%,rgba(9,9,15,.38),rgba(9,9,15,.16) 60%),linear-gradient(180deg,rgba(9,9,15,0) 45%,rgba(9,9,15,.4));color:#fff;font:600 .8rem 'Space Grotesk',sans-serif;letter-spacing:1px}
+.vplay-ico{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--mauve);box-shadow:0 8px 34px rgba(124,58,237,.6);transition:transform .25s,background .25s}
+.vplay-ico svg{width:34px;height:34px;fill:#fff;margin-left:4px}
+.vplay:hover .vplay-ico{transform:scale(1.07);background:#6D28D9}
+.vdur{padding:3px 10px;border-radius:50px;background:rgba(9,9,15,.6);backdrop-filter:blur(4px)}
+.vplayer.started .vplay{display:none}
+.vcap{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;max-width:1040px;margin-top:14px;font-size:.85rem;color:var(--ss)}
+.vplayer.v .vcap{justify-content:center;text-align:center}
+.vcap b{color:var(--st);font-weight:600}
+/* téléphone tourné : le film vertical prend presque toute la hauteur */
+@media(orientation:landscape) and (max-height:520px){.vplayer.v .vframe{width:min(100%,calc(92svh * 9 / 16))}}
+/* bulle WhatsApp cachée pendant la lecture : elle recouvrirait les commandes (plein écran) sur téléphone */
+body.v-lecture .fwa{opacity:0;pointer-events:none;transition:opacity .3s}
+@media(max-width:480px){.vplay-ico{width:70px;height:70px}.vplay-ico svg{width:28px;height:28px}.vtab{padding:9px 14px;font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){.vplayer{animation:none}}

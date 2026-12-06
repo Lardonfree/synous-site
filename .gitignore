@@ -4,3 +4,6 @@ Thumbs.db
 desktop.ini
 .netlify/
 __pycache__/
+
+# Vidéos : hébergées à part (site Netlify synous-videos, mis en ligne avec netlify deploy), hors du dépôt
+assets/video/

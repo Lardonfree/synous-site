@@ -60,6 +60,7 @@ function setLang(lang, initial){
     if (xl) xl.style.setProperty('--slo', 'url(' + src + ')');
   }
   if (quizRender) quizRender();
+  if (window.syVideosLang) window.syVideosLang(lang);
   bindCursorTargets();
 }
 window.setLang = setLang;
@@ -443,6 +444,77 @@ function initForm(){
   });
 }
 
+/* ── VIDÉOS DES SITES PILOTES (page Création de site web) ────
+   Un film par métier, en onglets. Le format suit l'appareil et se décide
+   une fois pour toutes au chargement : téléphone → 9:16 (même tourné en
+   paysage), ordinateur ou tablette → 16:9. Le 16:9 et le 9:16 sont deux
+   films différents (vue ordinateur / vue téléphone du site) : jamais de
+   changement de format pendant la lecture. La langue, elle, suit le site :
+   FR, NL et EN sont le même film traduit, même durée à l'image près, donc
+   un changement de langue reprend à la même seconde. Rien ne se charge
+   avant un clic sur Lecture (preload="none"), sauf l'image d'affiche. */
+function initVideos(){
+  var players = document.querySelectorAll('.vplayer');
+  if (!players.length) return;
+  var FORMAT = Math.min(screen.width, screen.height) < 600 ? '9x16' : '16x9';
+  function fichier(p, lang, ext){
+    var langs = (p.getAttribute('data-langs') || 'fr').split(',');
+    if (langs.indexOf(lang) < 0) lang = 'fr';
+    return (p.getAttribute('data-base') || '/assets/video/') + p.getAttribute('data-v') + '-' + FORMAT + '-' + lang + '.' + ext;
+  }
+  function langue(p, lang){
+    var v = p.querySelector('video'), src = fichier(p, lang, 'mp4');
+    v.poster = fichier(p, lang, 'webp');
+    if (!p.classList.contains('started') || v.getAttribute('src') === src) return;
+    var t = v.currentTime, enCours = !v.paused && !v.ended;
+    v.src = src;
+    v.addEventListener('loadedmetadata', function(){
+      try { v.currentTime = Math.min(t, v.duration || t); } catch(e) {}
+      if (enCours) v.play().catch(function(){});
+    }, {once: true});
+    v.load();
+  }
+  window.syVideosLang = function(lang){ players.forEach(function(p){ langue(p, lang); }); };
+  function bulle(){  // bulle WhatsApp masquée tant qu'un film joue
+    var joue = Array.prototype.some.call(players, function(p){ var v = p.querySelector('video'); return !v.paused && !v.ended; });
+    document.body.classList.toggle('v-lecture', joue);
+  }
+  players.forEach(function(p){
+    var v = p.querySelector('video'), btn = p.querySelector('.vplay');
+    ['play', 'pause', 'ended'].forEach(function(e){ v.addEventListener(e, bulle); });
+    if (FORMAT === '9x16') p.classList.add('v');
+    langue(p, document.documentElement.lang || 'fr');
+    btn.addEventListener('click', function(){
+      p.classList.add('started');
+      v.controls = true;
+      v.src = fichier(p, document.documentElement.lang || 'fr', 'mp4');
+      v.play().catch(function(){});
+    });
+  });
+  // Onglets : un seul film visible, les autres en pause
+  var tabs = document.querySelectorAll('.vtab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ var on = t === tab; t.classList.toggle('active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      players.forEach(function(p){
+        var on = p.getAttribute('data-v') === tab.getAttribute('data-v');
+        if (!on) p.querySelector('video').pause();
+        p.hidden = !on;
+      });
+    });
+  });
+  // Film hors de l'écran (on continue à faire défiler la page) : pause
+  if ('IntersectionObserver' in window){
+    var o = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var v = e.target.querySelector('video');
+        if (!e.isIntersecting && !v.paused && !document.fullscreenElement && !document.webkitFullscreenElement) v.pause();
+      });
+    }, {threshold: .15});
+    players.forEach(function(p){ o.observe(p); });
+  }
+}
+
 /* ── INITIALISATION ──────────────────────────────────────── */
 function init(){
   icons();
@@ -517,6 +589,7 @@ function init(){
   initParticles();
   initCursor();
   initForm();
+  initVideos();
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ initScrollReveal(); initCountUp(); }); });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
