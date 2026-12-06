@@ -27,11 +27,11 @@
 <meta name="twitter:image" content="https://synous.be/og-image.png"/>
 <link rel="preload" href="/fonts/orbitron-v35-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk-v22-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=202612061705"/>
+<link rel="stylesheet" href="/assets/css/site.css?v=202612062338"/>
 <script>(function(h){if(!window.CSSViewTransitionRule)h.classList.add('no-vt');})(document.documentElement)</script>
-<script src="/assets/js/icons.js?v=202612061705" defer></script>
-<script src="/assets/js/i18n.js?v=202612061705" defer></script>
-<script src="/assets/js/site.js?v=202612061705" defer></script>
+<script src="/assets/js/icons.js?v=202612062338" defer></script>
+<script src="/assets/js/i18n.js?v=202612062338" defer></script>
+<script src="/assets/js/site.js?v=202612062338" defer></script>
 
 </head>
 <body data-page="sites">
@@ -107,14 +107,18 @@
   <p class="slbl" data-i18n="pil.label">En vidéo</p>
   <h2 class="sr" data-i18n="pil.h">Voyez ce que ça donne.</h2>
   <p class="ssub" data-i18n="pil.sub">Des sites de démonstration conçus par Synoûs, filmés tels quels. Choisissez votre métier.</p>
-  <div class="vtabs" role="tablist" data-i18n-aria="pil.tabs" aria-label="Choisir une vidéo"><button class="vtab active" type="button" role="tab" aria-selected="true" aria-controls="v-latre-noir" data-v="latre-noir"><i data-lucide="utensils"></i><span data-i18n="pil.resto">Restaurateurs</span></button><button class="vtab" type="button" role="tab" aria-selected="false" aria-controls="v-comptoir-rempart" data-v="comptoir-rempart"><i data-lucide="store"></i><span data-i18n="pil.commerce">Commerçants</span></button></div>
-  <div class="vplayer" id="v-latre-noir" role="tabpanel" data-v="latre-noir" data-base="https://synous-videos.netlify.app/" data-langs="fr">
+  <div class="vtabs" role="tablist" data-i18n-aria="pil.tabs" aria-label="Choisir une vidéo"><button class="vtab active" type="button" role="tab" aria-selected="true" aria-controls="v-latre-noir" data-v="latre-noir"><i data-lucide="utensils"></i><span data-i18n="pil.resto">Restaurateurs</span></button><button class="vtab" type="button" role="tab" aria-selected="false" aria-controls="v-comptoir-rempart" data-v="comptoir-rempart"><i data-lucide="store"></i><span data-i18n="pil.commerce">Commerçants</span></button><button class="vtab" type="button" role="tab" aria-selected="false" aria-controls="v-bois-dormant" data-v="bois-dormant"><i data-lucide="hammer"></i><span data-i18n="pil.artisan">Artisans</span></button></div>
+  <div class="vplayer" id="v-latre-noir" role="tabpanel" data-v="latre-noir" data-base="https://synous-videos.netlify.app/" data-langs="fr,en">
     <div class="vframe"><video playsinline preload="none"></video><button class="vplay" type="button" data-i18n-aria="pil.play" aria-label="Lire la vidéo"><span class="vplay-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="vdur">2:04</span></button></div>
     <p class="vcap"><b>L’Âtre Noir</b><span data-i18n="pil.resto.cap">Restaurant fictif · site de démonstration</span></p>
   </div>
-  <div class="vplayer" id="v-comptoir-rempart" role="tabpanel" data-v="comptoir-rempart" data-base="https://synous-videos.netlify.app/" data-langs="fr" hidden>
+  <div class="vplayer" id="v-comptoir-rempart" role="tabpanel" data-v="comptoir-rempart" data-base="https://synous-videos.netlify.app/" data-langs="fr,en" hidden>
     <div class="vframe"><video playsinline preload="none"></video><button class="vplay" type="button" data-i18n-aria="pil.play" aria-label="Lire la vidéo"><span class="vplay-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="vdur">2:10</span></button></div>
     <p class="vcap"><b>Le Comptoir du Rempart</b><span data-i18n="pil.commerce.cap">Épicerie fictive · site de démonstration</span></p>
+  </div>
+  <div class="vplayer" id="v-bois-dormant" role="tabpanel" data-v="bois-dormant" data-base="https://synous-videos.netlify.app/" data-langs="fr" hidden>
+    <div class="vframe"><video playsinline preload="none"></video><button class="vplay" type="button" data-i18n-aria="pil.play" aria-label="Lire la vidéo"><span class="vplay-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="vdur">2:08</span></button></div>
+    <p class="vcap"><b>Le Bois Dormant</b><span data-i18n="pil.artisan.cap">Atelier fictif · site de démonstration</span></p>
   </div>
 </section>
 
