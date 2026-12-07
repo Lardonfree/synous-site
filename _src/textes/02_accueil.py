@@ -4,9 +4,9 @@
 t("meta.home.title", "Synoûs — Sites web, visibilité Google et automatisation IA",
   "Synoûs — Websites, zichtbaarheid op Google en AI-automatisering",
   "Synoûs — Websites, Google visibility and AI automation")
-t("meta.home.desc", "Synoûs crée des sites web sur-mesure et s'occupe de votre visibilité sur Google, pour les commerces, artisans, indépendants et PME en Belgique, en France et au Luxembourg. Automatisation IA et cloud : bientôt.",
-  "Synoûs bouwt websites op maat en zorgt voor uw zichtbaarheid op Google, voor handelaars, vakmensen, zelfstandigen en kmo's in België, Frankrijk en Luxemburg. AI-automatisering en cloud: binnenkort.",
-  "Synoûs builds custom websites and manages your Google visibility for shops, tradespeople, freelancers and SMEs in Belgium, France and Luxembourg. AI automation and cloud: coming soon.")
+t("meta.home.desc", "Synoûs crée des sites web et s'occupe de votre visibilité sur Google, pour les commerces, artisans, indépendants et PME en Belgique, en France et au Luxembourg. Automatisation IA et cloud : bientôt.",
+  "Synoûs bouwt websites en zorgt voor uw zichtbaarheid op Google, voor handelaars, vakmensen, zelfstandigen en kmo's in België, Frankrijk en Luxemburg. AI-automatisering en cloud: binnenkort.",
+  "Synoûs builds websites and looks after your Google visibility, for shops, tradespeople, freelancers and SMEs in Belgium, France and Luxembourg. AI automation and cloud: coming soon.")
 
 # ── Héros ──
 t("hero.tag", "Votre partenaire digital", "Uw digitale partner", "Your digital partner")
@@ -21,11 +21,15 @@ t("chip.5", "CRM sur-mesure", "CRM op maat", "Custom CRM")
 t("chip.6", "Cloud", "Cloud", "Cloud")
 
 # ── Les 3 piliers ──
-t("home.pil.label", "Ce que nous faisons", "Wat wij doen", "What we do")
-t("home.pil.title", "Trois piliers pour votre entreprise", "Drie pijlers voor uw bedrijf", "Three pillars for your business")
-t("home.pil.sub", "D'abord être visible. Ensuite gagner du temps grâce à l'IA. Et toujours garder la main sur vos données.",
-  "Eerst zichtbaar zijn. Dan tijd winnen dankzij AI. En altijd de controle houden over uw gegevens.",
-  "First, be visible. Then save time with AI. And always stay in control of your data.")
+t("home.pil.label", "Ce que fait Synoûs",
+  "Wat Synoûs doet",
+  "What Synoûs does")
+t("home.pil.title", "Un métier aujourd'hui, deux autres en préparation",
+  "Eén vak vandaag, twee andere in voorbereiding",
+  "One service today, two more in the works")
+t("home.pil.sub", "Je commence par ce qui rapporte le plus vite : qu'on vous trouve sur Google. L'automatisation et le cloud suivront, et je préfère les lancer quand ils seront vraiment au point.",
+  "Ik begin met wat het snelst iets oplevert: dat men u vindt op Google. Automatisering en cloud volgen later, en die lanceer ik pas als ze echt op punt staan.",
+  "I start with what pays off fastest: making sure people find you on Google. Automation and cloud will follow, and I'd rather launch them once they're truly ready.")
 t("home.p1.text", "Un site qui vous ressemble, une fiche Google soignée et des avis qui rassurent : tout ce qu'il faut pour être trouvé, puis choisi.",
   "Een website die bij u past, een verzorgd Google-profiel en reviews die vertrouwen geven: alles om gevonden én gekozen te worden.",
   "A website that feels like you, a polished Google profile and reviews that reassure: everything you need to be found, then chosen.")
@@ -33,7 +37,9 @@ t("home.p1.l1", "Site sur-mesure, rapide et parfait sur mobile", "Website op maa
 t("home.p1.l2", "Fiche Google optimisée et suivie", "Geoptimaliseerd en opgevolgd Google-profiel", "Optimised, well-kept Google profile")
 t("home.p1.l3", "Avis clients demandés automatiquement", "Klantenreviews automatisch gevraagd", "Customer reviews requested automatically")
 t("home.p1.l4", "Hébergement, mises à jour et suivi", "Hosting, updates en opvolging", "Hosting, updates and follow-up")
-t("home.p1.link", "Découvrir la création de site", "Ontdek onze websites", "Explore website design")
+t("home.p1.link", "Découvrir la création de site",
+  "Meer over websites",
+  "Explore website design")
 t("home.p2.text", "Moins de tâches répétitives, plus de temps pour votre métier. Nous préparons des automatisations IA à la mesure des indépendants et des PME.",
   "Minder repetitieve taken, meer tijd voor uw vak. We bereiden AI-automatiseringen voor op maat van zelfstandigen en kmo's.",
   "Fewer repetitive tasks, more time for your craft. We are preparing AI automations sized for freelancers and SMEs.")
@@ -52,13 +58,19 @@ t("home.p3.l4", "Applications en ligne (SaaS)", "Online toepassingen (SaaS)", "O
 t("home.p3.link", "Découvrir le cloud", "Ontdek de cloud", "Explore the cloud")
 
 # ── Réalisations (aperçu) ──
-t("works.label", "Réalisations", "Realisaties", "Our work")
-t("works.title", "Des univers différents, <em>le même soin</em>", "Verschillende werelden, <em>dezelfde zorg</em>", "Different worlds, <em>the same care</em>")
-t("works.sub", "Quatre sites de démonstration conçus par Synoûs. Les sites de nos clients rejoindront bientôt cette page.",
-  "Vier demonstratiewebsites ontworpen door Synoûs. De websites van onze klanten volgen binnenkort.",
-  "Four demonstration websites designed by Synoûs. Our clients' websites will join this page soon.")
+t("works.label", "Réalisations",
+  "Realisaties",
+  "Portfolio")
+t("works.title", "Quelques sites réalisés par Synoûs",
+  "Enkele websites van Synoûs",
+  "A few websites by Synoûs")
+t("works.sub", "Ce sont des sites de démonstration, pour des marques inventées. Les sites de mes premiers clients viendront s'ajouter ici, avec leur accord.",
+  "Het zijn demonstratiewebsites voor verzonnen merken. De websites van mijn eerste klanten komen hier later bij, met hun toestemming.",
+  "These are demonstration websites for made-up brands. My first clients' websites will be added here, with their permission.")
 t("works.flag", "Site de démonstration", "Demonstratiewebsite", "Demo website")
-t("works.all", "Voir toutes les réalisations", "Alle realisaties bekijken", "See all our work")
+t("works.all", "Voir toutes les réalisations",
+  "Alle realisaties bekijken",
+  "See the full portfolio")
 t("works.vernay.kind", "Architecte d'intérieur", "Interieurarchitect", "Interior architect")
 t("works.vernay.short", "Ouverture animée, galerie de réalisations, prise de rendez-vous.",
   "Geanimeerde opening, galerij met realisaties, afspraken maken.",
@@ -115,11 +127,15 @@ t("a3.solution", "Sites et pages de campagne dès aujourd'hui. Bientôt : audit,
   "Websites and campaign pages today. Coming soon: auditing, integrating and automating your processes with modular solutions.")
 
 # ── Le fondateur (aperçu) ──
-t("home.founder.label", "Un interlocuteur unique", "Eén aanspreekpunt", "One point of contact")
-t("home.founder.text", "Je suis Geoffrey Fontaine, fondateur de Synoûs. Vous parlez directement avec moi, du premier échange au suivi de votre projet.",
-  "Ik ben Geoffrey Fontaine, oprichter van Synoûs. U spreekt rechtstreeks met mij, van het eerste gesprek tot de opvolging van uw project.",
-  "I'm Geoffrey Fontaine, founder of Synoûs. You talk directly to me, from the first conversation to the follow-up of your project.")
-t("home.founder.link", "Découvrir notre histoire", "Ontdek ons verhaal", "Discover our story")
+t("home.founder.label", "Qui est derrière Synoûs",
+  "Wie zit er achter Synoûs",
+  "Who is behind Synoûs")
+t("home.founder.text", "Je m'appelle Geoffrey Fontaine. Quand vous appelez Synoûs, c'est moi qui décroche, et c'est moi qui suis votre projet du début à la fin.",
+  "Ik ben Geoffrey Fontaine. Als u Synoûs belt, neem ik zelf op, en ik volg uw project op van begin tot eind.",
+  "My name is Geoffrey Fontaine. When you call Synoûs, I'm the one who picks up, and I'm the one who looks after your project from start to finish.")
+t("home.founder.link", "Mon parcours",
+  "Mijn achtergrond",
+  "My background")
 
 # ── FAQ (accueil) ──
 t("faq.3q", "Vous travaillez avec tous types d'entreprises ?", "Werkt u met alle soorten bedrijven?", "Do you work with all kinds of businesses?")
@@ -136,14 +152,18 @@ t("faq.6a", "Ces services sont en préparation. Si vous avez déjà un besoin, p
 
 # ═══ Accueil refondu (26/11) ═══
 # ── Héros : logo qui s'assemble, puis le slogan ──
-t("hero2.tag", "Création de sites web sur-mesure", "Websites op maat", "Custom web design")
+t("hero2.tag", "Création de sites web et visibilité sur Google",
+  "Websites en zichtbaarheid op Google",
+  "Websites and Google visibility")
 t("hero.l1", "Votre <em>présence</em>.", "Uw <em>aanwezigheid</em>.", "Your <em>presence</em>.")
 t("hero.l2", "Vos <em>outils</em>.", "Uw <em>tools</em>.", "Your <em>tools</em>.")
 t("hero.l3", "Votre <em>maîtrise</em>.", "Uw <em>controle</em>.", "Your <em>mastery</em>.")
 t("hero2.sub", "Des sites web sur-mesure, beaux, rapides et pensés pour être trouvés sur Google. Vous voyez votre site <strong>avant</strong> de vous engager&nbsp;: l'aperçu est offert.",
   "Websites op maat: mooi, snel en gemaakt om gevonden te worden op Google. U ziet uw website <strong>vóór</strong> u zich engageert: de preview is gratis.",
   "Custom websites: beautiful, fast and built to be found on Google. You see your website <strong>before</strong> you commit: the preview is free.")
-t("hero2.cta2", "Voir nos réalisations", "Onze realisaties", "See our work")
+t("hero2.cta2", "Voir les réalisations",
+  "De realisaties bekijken",
+  "See the work")
 t("hero.scroll", "Défiler", "Scrollen", "Scroll")
 t("hero.skip", "Passer l'intro", "Intro overslaan", "Skip intro")
 t("logo.alt", "Logo Synoûs : Automatisation · Optimisation · Synchronisation",
@@ -151,15 +171,23 @@ t("logo.alt", "Logo Synoûs : Automatisation · Optimisation · Synchronisation"
   "Synoûs logo: Automation · Optimisation · Synchronisation")
 
 # ── Bandeau défilant ──
-t("mq.1", "Sites sur-mesure", "Websites op maat", "Custom websites")
-t("mq.2", "Design responsive", "Responsive design", "Responsive design")
+t("mq.1", "Sites web",
+  "Websites",
+  "Websites")
+t("mq.2", "Lisibles sur téléphone",
+  "Leesbaar op smartphone",
+  "Phone-friendly")
 t("mq.3", "Référencement Google", "Vindbaar op Google", "Google visibility")
 t("mq.4", "Avis clients", "Klantenreviews", "Customer reviews")
 t("mq.5", "FR · NL · EN", "FR · NL · EN", "FR · NL · EN")
-t("mq.6", "Hébergement &amp; suivi", "Hosting &amp; opvolging", "Hosting &amp; follow-up")
+t("mq.6", "Hébergement et suivi",
+  "Hosting en opvolging",
+  "Hosting and follow-up")
 
 # ── Le site se construit sous vos yeux ──
-t("bld.label", "Du croquis à la mise en ligne", "Van schets tot lancering", "From sketch to launch")
+t("bld.label", "Comment ça se passe",
+  "Hoe het in zijn werk gaat",
+  "How it works")
 t("bld.st1", "Structure", "Structuur", "Structure")
 t("bld.st2", "Design", "Design", "Design")
 t("bld.st3", "Ajustements", "Aanpassingen", "Adjustments")
@@ -184,35 +212,55 @@ t("for.5", "PME", "Kmo's", "SMEs")
 t("for.6", "Entreprises en croissance", "Groeiende bedrijven", "Growing companies")
 
 # ── Nos engagements ──
-t("eng.label", "Nos engagements", "Onze engagementen", "Our commitments")
-t("eng.title", "Simple, clair, <em>sans surprise</em>.", "Eenvoudig, duidelijk, <em>zonder verrassingen</em>.", "Simple, clear, <em>no surprises</em>.")
+t("eng.label", "Les engagements de Synoûs",
+  "De engagementen van Synoûs",
+  "Synoûs commitments")
+t("eng.title", "Ce que vous pouvez attendre de Synoûs",
+  "Wat u van Synoûs mag verwachten",
+  "What you can expect from Synoûs")
 t("eng.1n", "0 €", "0 €", "€0")
-t("eng.1d", "pour votre aperçu, sans engagement", "voor uw preview, vrijblijvend", "for your preview, no commitment")
+t("eng.1d", "pour voir votre site avant de décider",
+  "om uw website te zien voor u beslist",
+  "to see your website before you decide")
 t("eng.2n", "2 à 4", "2–4", "2–4")
 t("eng.2d", "semaines pour la mise en ligne", "weken tot de lancering", "weeks to go live")
-t("eng.3n", "48 h", "48 u", "48 h")
-t("eng.3d", "pour traiter vos demandes de modification", "om uw wijzigingsverzoeken te verwerken", "to handle your change requests")
 t("eng.4n", "3", "3", "3")
 t("eng.4d", "langues : français, néerlandais, anglais", "talen: Frans, Nederlands, Engels", "languages: French, Dutch, English")
 
 # ═══ Accueil épuré (26/11) : moins de texte, une idée par bloc ═══
-t("hero3.sub", "Des sites sur-mesure, pensés pour être trouvés sur Google. Vous voyez le vôtre <strong>avant</strong> de vous engager.",
-  "Websites op maat, gemaakt om gevonden te worden op Google. U ziet de uwe <strong>vóór</strong> u zich engageert.",
-  "Custom websites, built to be found on Google. You see yours <strong>before</strong> you commit.")
-t("bld.d1", "Un échange de 30 minutes sur votre activité.", "Een gesprek van 30 minuten over uw zaak.", "A 30-minute conversation about your business.")
-t("bld.d2", "Un vrai prototype, à vos couleurs, avec votre logo. Offert.", "Een echt prototype, in uw kleuren, met uw logo. Gratis.", "A real prototype, in your colours, with your logo. Free.")
-t("bld.d3", "On ajuste jusqu'à ce qu'il vous ressemble.", "We passen aan tot het bij u past.", "We adjust it until it feels like you.")
-t("bld.d4", "Site en ligne, fiche Google à jour, suivi inclus.", "Website online, Google-profiel up-to-date, opvolging inbegrepen.", "Website live, Google profile up to date, follow-up included.")
-t("home.p1.s", "Site sur-mesure, fiche Google et avis clients.", "Website op maat, Google-profiel en klantenreviews.", "Custom website, Google profile and customer reviews.")
-t("home.p2.s", "Automatisations, CRM et assistants IA pour gagner du temps.", "Automatiseringen, CRM en AI-assistenten om tijd te winnen.", "Automations, CRM and AI assistants to save time.")
-t("home.p3.s", "Vos données sauvegardées, sécurisées et accessibles partout.", "Uw gegevens geback-upt, beveiligd en overal toegankelijk.", "Your data backed up, secure and available anywhere.")
+t("hero3.sub", "Je crée des sites qu'on trouve sur Google, et je vous montre le vôtre avant que vous ne signiez quoi que ce soit.",
+  "Ik bouw websites die gevonden worden op Google, en ik laat u de uwe zien voor u ook maar iets ondertekent.",
+  "I build websites that people find on Google, and I show you yours before you sign anything.")
+t("bld.d1", "Une demi-heure au téléphone ou en visio : vous me parlez de votre métier, de vos clients et de ce qui coince aujourd'hui.",
+  "Een halfuur aan de telefoon of via videocall: u vertelt me over uw vak, uw klanten en wat er vandaag wringt.",
+  "Half an hour on the phone or by video call: you tell me about your trade, your customers and what isn't working today.")
+t("bld.d2", "Un vrai site, avec votre logo, vos couleurs et vos photos. Il ne vous coûte rien.",
+  "Een echte website, met uw logo, uw kleuren en uw foto's. Het kost u niets.",
+  "A real website, with your logo, your colours and your photos. It costs you nothing.")
+t("bld.d3", "Vous me dites ce qui vous plaît et ce qui ne va pas, je corrige.",
+  "U zegt me wat u bevalt en wat niet, en ik pas het aan.",
+  "You tell me what you like and what doesn't work, and I fix it.")
+t("bld.d4", "Le site passe en ligne, je mets votre fiche Google à jour, et je reste votre contact pour la suite.",
+  "De website gaat online, ik werk uw Google-profiel bij en ik blijf uw aanspreekpunt voor wat volgt.",
+  "The website goes live, I update your Google profile, and I stay your contact for whatever comes next.")
+t("home.p1.s", "Votre site, votre fiche Google et vos avis clients.",
+  "Uw website, uw Google-profiel en uw klantenreviews.",
+  "Your website, your Google profile and your customer reviews.")
+t("home.p2.s", "Confier le répétitif à l'IA : relances, devis, tri des e-mails, suivi des clients.",
+  "Repetitief werk overlaten aan AI: herinneringen, offertes, e-mails sorteren, klantenopvolging.",
+  "Handing repetitive work to AI: reminders, quotes, sorting emails, keeping track of customers.")
+t("home.p3.s", "Vos fichiers sauvegardés et accessibles de partout, même le jour où votre ordinateur lâche.",
+  "Uw bestanden geback-upt en overal bereikbaar, ook op de dag dat uw computer het begeeft.",
+  "Your files backed up and reachable from anywhere, even on the day your computer gives up.")
 
 # ═══ Test « Votre présence en ligne en 1 minute » (26/11) ═══
 t("quiz.label", "Test gratuit · 1 minute", "Gratis test · 1 minuut", "Free test · 1 minute")
-t("quiz.title", "Votre entreprise est-elle <em>bien visible</em> en ligne ?", "Is uw bedrijf <em>goed zichtbaar</em> online?", "Is your business <em>easy to find</em> online?")
-t("quiz.sub", "5 questions, réponse par oui ou non. Votre résultat s'affiche tout de suite, avec nos conseils.",
-  "5 vragen, antwoord met ja of nee. Uw resultaat verschijnt meteen, met onze tips.",
-  "5 yes-or-no questions. Your result appears right away, with our advice.")
+t("quiz.title", "Est-ce qu'on vous trouve facilement sur internet ?",
+  "Vindt men u makkelijk op internet?",
+  "Can people find you easily online?")
+t("quiz.sub", "Cinq questions, oui ou non. Le résultat s'affiche tout de suite, avec ce que je changerais en premier.",
+  "Vijf vragen, ja of nee. Het resultaat verschijnt meteen, met wat ik als eerste zou veranderen.",
+  "Five yes-or-no questions. Your result appears straight away, with what I'd change first.")
 t("quiz.start", "Faire le test", "Doe de test", "Take the test")
 t("quiz.yes", "Oui", "Ja", "Yes")
 t("quiz.no", "Non", "Nee", "No")
@@ -244,9 +292,9 @@ t("quiz.t3", "Demander un avis après chaque prestation et répondre à chacun :
 t("quiz.t4", "Des informations à jour partout : un client qui trouve porte close ou un mauvais numéro ne revient pas.",
   "Overal actuele informatie: een klant die voor een gesloten deur staat of een verkeerd nummer belt, komt niet terug.",
   "Up-to-date information everywhere: a customer who finds a closed door or a wrong number won't come back.")
-t("quiz.t5", "Un bouton d'appel, WhatsApp ou de réservation bien visible : moins d'étapes, plus de demandes.",
-  "Een duidelijke knop om te bellen, te WhatsAppen of te reserveren: minder stappen, meer aanvragen.",
-  "A clear call, WhatsApp or booking button: fewer steps, more enquiries.")
+t("quiz.t5", "Un bouton bien visible pour appeler, écrire sur WhatsApp ou réserver. Chaque clic en trop vous fait perdre des demandes.",
+  "Een goed zichtbare knop om te bellen, een WhatsApp te sturen of te reserveren. Elke klik te veel kost u aanvragen.",
+  "A clearly visible button to call, send a WhatsApp or book. Every extra click loses you enquiries.")
 t("quiz.s1", "visibilité sur Google", "zichtbaarheid op Google", "Google visibility")
 t("quiz.s2", "site adapté au téléphone", "website voor smartphone", "mobile-friendly website")
 t("quiz.s3", "avis clients", "klantenreviews", "customer reviews")
@@ -255,8 +303,12 @@ t("quiz.s5", "contact en un clic", "contact met één klik", "one-click contact"
 t("quiz.v0", "Vous perdez sans doute des clients sans le savoir.", "U verliest waarschijnlijk klanten zonder het te weten.", "You're probably losing customers without knowing it.")
 t("quiz.v1", "Bonne base, mais des clients vous échappent encore.", "Goede basis, maar er ontsnappen u nog klanten.", "A good base, but some customers still slip away.")
 t("quiz.v2", "Bravo, votre présence en ligne est solide.", "Proficiat, uw online aanwezigheid is sterk.", "Well done, your online presence is solid.")
-t("quiz.tipsh", "Ce qu'on améliorerait en premier :", "Wat we eerst zouden verbeteren:", "What we would improve first:")
-t("quiz.tips5", "On peut encore la faire travailler davantage pour vous. Parlons-en.", "We kunnen ze nog harder voor u laten werken. Laten we praten.", "We can make it work even harder for you. Let's talk.")
+t("quiz.tipsh", "Ce que je changerais en premier :",
+  "Wat ik als eerste zou veranderen:",
+  "What I'd change first:")
+t("quiz.tips5", "Il y a sûrement moyen d'en tirer encore plus. Si vous voulez, on regarde ça ensemble.",
+  "Er valt vast nog meer uit te halen. Als u wilt, bekijken we het samen.",
+  "There's probably still more to get out of it. If you like, we can look at it together.")
 t("quiz.again", "Refaire le test", "Test opnieuw doen", "Retake the test")
 t("quiz.msg", "Bonjour, j'ai fait le test de présence en ligne sur votre site : {s}/5. Points à améliorer : {l}.",
   "Hallo, ik heb de test online aanwezigheid op uw website gedaan: {s}/5. Te verbeteren: {l}.",

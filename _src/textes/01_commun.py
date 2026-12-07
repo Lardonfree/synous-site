@@ -9,7 +9,9 @@ t("a11y.skip", "Aller au contenu", "Naar de inhoud", "Skip to content")
 t("nav.home", "Accueil", "Home", "Home")
 t("nav.menu", "Ouvrir le menu", "Menu openen", "Open menu")
 t("nav.services", "Services", "Diensten", "Services")
-t("nav.sites", "Création de site web", "Websites op maat", "Website design")
+t("nav.sites", "Création de site web",
+  "Websites",
+  "Website design")
 t("nav.sites.d", "Site sur-mesure, fiche Google, avis clients",
   "Website op maat, Google-bedrijfsprofiel, klantenreviews",
   "Custom website, Google Business Profile, customer reviews")
@@ -21,8 +23,12 @@ t("nav.cloud", "Cloud & données", "Cloud & data", "Cloud & data")
 t("nav.cloud.d", "Migration, sauvegardes, sécurité",
   "Migratie, back-ups, beveiliging",
   "Migration, backups, security")
-t("nav.works", "Réalisations", "Realisaties", "Our work")
-t("nav.about", "À propos", "Over ons", "About")
+t("nav.works", "Réalisations",
+  "Realisaties",
+  "Portfolio")
+t("nav.about", "À propos",
+  "Over mij",
+  "About")
 t("nav.contact", "Contact", "Contact", "Contact")
 t("nav.legal", "Mentions légales", "Wettelijke vermeldingen", "Legal notice")
 
@@ -42,9 +48,9 @@ t("footer.tag", "Votre présence. Vos outils. Votre maîtrise.",
 t("footer.zone", "Synoûs est une marque de G. Fontaine Solutions. Belgique, France, Luxembourg : sur place ou à distance.",
   "Synoûs is een merk van G. Fontaine Solutions. België, Frankrijk, Luxemburg: ter plaatse of op afstand.",
   "Synoûs is a brand of G. Fontaine Solutions. Belgium, France, Luxembourg: on site or remotely.")
-t("footer.rights", "© 2026 Synoûs — G. Fontaine Solutions. Tous droits réservés.",
-  "© 2026 Synoûs — G. Fontaine Solutions. Alle rechten voorbehouden.",
-  "© 2026 Synoûs — G. Fontaine Solutions. All rights reserved.")
+t("footer.rights", "© 2026 Synoûs · G. Fontaine Solutions. Tous droits réservés.",
+  "© 2026 Synoûs · G. Fontaine Solutions. Alle rechten voorbehouden.",
+  "© 2026 Synoûs · G. Fontaine Solutions. All rights reserved.")
 
 # ── WhatsApp (message pré-rempli) ──
 t("wa.msg", "Bonjour, je souhaite obtenir un diagnostic gratuit pour mon entreprise. Pourriez-vous me recontacter ? Merci.",
@@ -60,7 +66,9 @@ t("ct.be", "Belgique", "België", "Belgium")
 t("ct.fr", "France · Luxembourg", "Frankrijk · Luxemburg", "France · Luxembourg")
 
 # ── Services « bientôt » (pages IA et cloud) ──
-t("soon.label", "Ce que nous préparons", "Waar we aan werken", "What we are preparing")
+t("soon.label", "Ce que Synoûs prépare",
+  "Waar Synoûs aan werkt",
+  "What Synoûs is preparing")
 t("soon.cta", "Parler de mon projet", "Over mijn project praten", "Discuss my project")
 t("soon.f1q", "Quand ces services seront-ils disponibles ?",
   "Wanneer zijn deze diensten beschikbaar?",
@@ -70,33 +78,49 @@ t("soon.f1a", "Ils sont en préparation. Nous ouvrirons d'abord quelques projets
   "They are in preparation. We will first open a few pilot projects with businesses that need them now. If that's you, get in touch: you'll be among the first we work with.")
 
 # ── Méthode : l'aperçu avant de s'engager (accueil + création de site) ──
-t("meth.label", "Notre façon de travailler", "Onze werkwijze", "How we work")
-t("meth.title", "Votre site, vous le voyez <em>avant</em> de vous engager.",
-  "Uw website ziet u <em>vóór</em> u zich engageert.",
-  "You see your website <em>before</em> you commit.")
-t("meth.sub", "Pas de promesse dans le vide : on vous prépare un aperçu concret de votre futur site, gratuitement. Vous décidez ensuite.",
-  "Geen loze beloften: we maken gratis een concrete preview van uw toekomstige website. Daarna beslist u.",
-  "No empty promises: we prepare a real preview of your future website, free of charge. Then you decide.")
-t("meth.s1.t", "On découvre votre activité", "We leren uw zaak kennen", "We get to know your business")
+t("meth.label", "Comment ça se passe",
+  "Hoe het in zijn werk gaat",
+  "How it works")
+t("meth.title", "Quatre étapes, et vous voyez votre site dès la deuxième",
+  "Vier stappen, en vanaf de tweede ziet u uw website",
+  "Four steps, and you see your website from the second one")
+t("meth.sub", "Plutôt que de vous montrer une maquette sur papier, je vous prépare directement un aperçu de votre site, gratuitement. Vous décidez après l'avoir vu.",
+  "In plaats van u een ontwerp op papier te tonen, maak ik meteen een preview van uw website, gratis. U beslist nadat u die gezien hebt.",
+  "Rather than showing you a mock-up on paper, I prepare a preview of your actual website, free of charge. You decide once you've seen it.")
+t("meth.s1.t", "On fait connaissance",
+  "We maken kennis",
+  "We get to know each other")
 t("meth.s1.d", "Vos services, vos photos, vos avis, votre image. Un échange de 30 minutes suffit.",
   "Uw diensten, uw foto's, uw reviews, uw uitstraling. Een gesprek van 30 minuten volstaat.",
   "Your services, your photos, your reviews, your image. A 30-minute conversation is enough.")
-t("meth.s1.tag", "— Gratuit", "— Gratis", "— Free")
-t("meth.s2.t", "On prépare votre aperçu", "We maken uw preview", "We build your preview")
+t("meth.s1.tag", "Gratuit",
+  "Gratis",
+  "Free")
+t("meth.s2.t", "Je prépare un aperçu",
+  "Ik maak een preview",
+  "I prepare a preview")
 t("meth.s2.d", "Un vrai prototype de votre site, à vos couleurs, avec votre logo et vos réalisations.",
   "Een echt prototype van uw website, in uw kleuren, met uw logo en uw realisaties.",
   "A real prototype of your website, in your colours, with your logo and your work.")
-t("meth.s2.tag", "— Offert, sans engagement", "— Gratis, vrijblijvend", "— Free, no commitment")
-t("meth.s3.t", "On l'ajuste ensemble", "We stemmen het samen af", "We fine-tune it together")
+t("meth.s2.tag", "Offert",
+  "Kosteloos",
+  "On the house")
+t("meth.s3.t", "On l'ajuste ensemble",
+  "We stellen hem samen bij",
+  "We fine-tune it together")
 t("meth.s3.d", "Vous dites ce qui vous plaît et ce qu'il faut changer. On modifie jusqu'à ce qu'il vous ressemble.",
   "U zegt wat u bevalt en wat anders moet. We passen aan tot het echt bij u past.",
   "You tell us what you like and what should change. We adjust it until it truly feels like you.")
-t("meth.s3.tag", "— Satisfaction garantie", "— Tevredenheid gegarandeerd", "— Satisfaction guaranteed")
+t("meth.s3.tag", "Avec vos retours",
+  "Met uw feedback",
+  "With your feedback")
 t("meth.s4.t", "Mise en ligne et suivi", "Online en opvolging", "Launch and follow-up")
 t("meth.s4.d", "Site en ligne, fiche Google à jour, avis clients : on reste là, joignable directement.",
   "Website online, Google-profiel up-to-date, klantenreviews: we blijven er, rechtstreeks bereikbaar.",
   "Website live, Google profile up to date, customer reviews: we stay by your side, directly reachable.")
-t("meth.s4.tag", "— Support inclus", "— Support inbegrepen", "— Support included")
+t("meth.s4.tag", "Suivi compris",
+  "Opvolging inbegrepen",
+  "Follow-up included")
 t("meth.cta", "Demander mon aperçu gratuit", "Mijn gratis preview aanvragen", "Request my free preview")
 
 # ── Formulaire ──
@@ -113,10 +137,12 @@ t("fm.captcha", "Cochez la case « Je suis un humain » avant d'envoyer.",
   "Vink het vakje « Ik ben een mens » aan voor u verzendt.",
   "Please tick the « I am human » box before sending.")
 t("fm.ok", "✓ Message envoyé !", "✓ Bericht verzonden!", "✓ Message sent!")
-t("fm.ok2", "Merci. Nous revenons vers vous sous 48 h.", "Bedankt. We nemen binnen 48 uur contact met u op.", "Thank you. We'll get back to you within 48 hours.")
-t("fm.err", "L'envoi n'a pas abouti. Réessayez, ou écrivez-nous à contact@synous.be.",
-  "Het verzenden is mislukt. Probeer opnieuw of mail naar contact@synous.be.",
-  "Sending failed. Please try again, or email us at contact@synous.be.")
+t("fm.ok2", "Merci. Je reviens vers vous sous 48 h.",
+  "Bedankt. Ik neem binnen 48 uur contact met u op.",
+  "Thank you. I'll get back to you within 48 hours.")
+t("fm.err", "L'envoi n'a pas abouti. Réessayez, ou écrivez-moi à contact@synous.be.",
+  "Het verzenden is mislukt. Probeer opnieuw of mail me op contact@synous.be.",
+  "Sending failed. Please try again, or email me at contact@synous.be.")
 
 # ── Mentions légales (titre et description) ──
 t("meta.legal.title", "Mentions légales — Synoûs", "Wettelijke vermeldingen — Synoûs", "Legal notice — Synoûs")

@@ -41,22 +41,18 @@ t('services.sub',
   'Des solutions concrètes pour les entreprises qui veulent aller plus vite, mieux et sans friction.',
   'Concrete oplossingen voor bedrijven die sneller, beter en zonder wrijving willen werken.',
   'Concrete solutions for businesses that want to move faster, better and without friction.')
-t('s2.title',
-  'Automatisation de Tâches',
-  'Taakautomatisering',
-  'Task Automation')
-t('s2.desc',
-  'Éliminez les tâches répétitives : emails, synchronisations, workflows sur-mesure 24h/24.',
-  'Elimineer repetitieve taken: e-mails, tool-synchronisatie, workflows op maat 24u/24.',
-  'Eliminate repetitive tasks: emails, tool sync, custom workflows running 24/7.')
-t('s3.title',
-  'CRM Personnalisé',
-  'Gepersonaliseerd CRM',
-  'Custom CRM')
-t('s3.desc',
-  'Un outil de gestion client sur-mesure. Prospects, pipelines, relances automatiques.',
-  'Klantenbeheertool op maat. Prospectopvolging, pipelines, automatische herinneringen.',
-  'A client management tool built for you. Prospects, pipelines, automatic follow-ups.')
+t("s2.title", "Automatiser les tâches répétitives",
+  "Repetitieve taken automatiseren",
+  "Automating repetitive tasks")
+t("s2.desc", "E-mails, copier-coller entre deux logiciels, relances : ce qui se fait toujours de la même façon peut tourner tout seul.",
+  "E-mails, kopiëren en plakken tussen twee programma's, herinneringen: wat altijd op dezelfde manier gebeurt, kan vanzelf lopen.",
+  "Emails, copy-pasting between two programs, reminders: anything that's always done the same way can run on its own.")
+t("s3.title", "Un CRM adapté à votre façon de travailler",
+  "Een CRM dat past bij hoe u werkt",
+  "A CRM that fits the way you work")
+t("s3.desc", "Tous vos clients et vos prospects au même endroit, avec des relances qui partent toutes seules. Plus besoin de tenir ça dans un carnet ou un tableur.",
+  "Al uw klanten en prospects op één plek, met herinneringen die vanzelf vertrekken. Geen schriftje of rekenblad meer nodig.",
+  "All your customers and prospects in one place, with reminders that go out on their own. No more keeping it all in a notebook or a spreadsheet.")
 t('s3.t1',
   'Pipeline',
   'Pipeline',
@@ -69,30 +65,25 @@ t('s3.t3',
   'Sur-mesure',
   'Op maat',
   'Custom-built')
-t('s5.title',
-  'Cloud & SaaS',
-  'Cloud & SaaS',
-  'Cloud & SaaS')
+t("s5.title", "Logiciels en ligne",
+  "Online software",
+  "Online software")
 t('s5.t1',
   'Migration',
   'Migratie',
   'Migration')
-t('s6.title',
-  'Dashboarding & Base de Données',
-  'Dashboarding & Databank',
-  'Dashboarding & Database')
-t('s6.desc',
-  'Données brutes en dashboards interactifs. KPIs en temps réel.',
-  'Ruwe data omzetten in interactieve dashboards. KPIs in real time.',
-  'Turn raw data into interactive dashboards. Track KPIs in real time.')
-t('s7.title',
-  'Installation de Claude AI Personnalisée',
-  'Gepersonaliseerde Claude AI-installatie',
-  'Custom Claude AI Setup')
-t('s7.desc',
-  'Intégrez Claude dans votre environnement. Assistants formés sur vos données — clé en main.',
-  'Integreer Claude in uw bedrijfsomgeving. Intelligente assistenten op maat — kant-en-klaar.',
-  'Integrate Claude into your business environment. Intelligent assistants on your data — ready to use.')
+t("s6.title", "Vos chiffres en un coup d'œil",
+  "Uw cijfers in één oogopslag",
+  "Your figures at a glance")
+t("s6.desc", "Un tableau de bord qui se met à jour tout seul, au lieu de compiler vos chiffres à la main en fin de mois.",
+  "Een dashboard dat zichzelf bijwerkt, in plaats van uw cijfers aan het einde van de maand met de hand samen te zoeken.",
+  "A dashboard that updates itself, instead of pulling your figures together by hand at the end of the month.")
+t("s7.title", "Un assistant IA qui connaît votre entreprise",
+  "Een AI-assistent die uw bedrijf kent",
+  "An AI assistant that knows your business")
+t("s7.desc", "J'installe Claude, l'IA d'Anthropic que j'utilise tous les jours, et je le configure avec vos documents pour qu'il réponde avec vos informations à vous.",
+  "Ik installeer Claude, de AI van Anthropic die ik elke dag gebruik, en stel hem in met uw documenten, zodat hij antwoordt met uw eigen informatie.",
+  "I set up Claude, the AI from Anthropic that I use every day, and configure it with your documents so that it answers with your own information.")
 t('s7.t1',
   'Formation équipe',
   'Teamtraining',
@@ -129,14 +120,12 @@ t('a3.pain',
   "Processus complexes, systèmes legacy, transformations digitales qui s'enlisent.",
   'Complexe processen, legacy systemen, vastgelopen transformatieprojecten.',
   'Complex processes, legacy systems, digital transformation projects stuck in complexity.')
-t('cases.label',
-  'La preuve par les chiffres',
-  'Cijfers die spreken',
-  'Proof by numbers')
-t('cases.title',
-  'Ce que ce type de service change, concrètement',
-  'Wat dit type dienst concreet verandert',
-  'What this type of service actually changes')
+t("cases.label", "Quelques chiffres publics",
+  "Enkele publieke cijfers",
+  "A few public figures")
+t("cases.title", "Ce que l'automatisation change dans les entreprises qui s'y sont mises",
+  "Wat automatisering verandert in bedrijven die ermee begonnen zijn",
+  "What automation changes in businesses that have taken it up")
 t('cases.sub',
   "Des données issues d'études indépendantes et de cas réels publiés.",
   'Gegevens uit onafhankelijke studies en gepubliceerde cases.',
@@ -177,10 +166,9 @@ t('wb.text',
   "Lorsque l'automatisation est bien déployée, les études le confirment : les employés récupèrent du temps, réduisent leur charge cognitive et se recentrent sur ce qui a vraiment de la valeur. Une étude allemande sur 20 ans (SOEP, 2025) n'a trouvé aucun impact négatif de l'IA sur le bien-être des travailleurs.",
   'Wanneer automatisering goed wordt ingezet, bevestigen studies het: werknemers herwinnen tijd op repetitieve taken, verminderen hun cognitieve belasting. Een 20-jarige Duitse studie (SOEP, 2025) vond geen negatief effect van AI op het welzijn van werknemers.',
   'When automation is well-deployed, studies confirm it: employees reclaim time from repetitive tasks, reduce their cognitive load. A 20-year German study (SOEP, 2025) found no negative impact of AI on worker wellbeing.')
-t('abt.label',
-  'Notre histoire',
-  'Ons verhaal',
-  'Our story')
+t("abt.label", "À propos",
+  "Over mij",
+  "About")
 t('abt.title',
   'Pourquoi Synoûs existe',
   'Waarom Synoûs bestaat',
@@ -197,34 +185,27 @@ t('abt.p3',
   "Ce champ des possibilités est quasi-infini, et chez Synoûs, nous sommes convaincus qu'il doit être accessible à toutes les structures. La technologie ne doit pas être un privilège.",
   'Dit veld van mogelijkheden is vrijwel oneindig. Bij Synoûs geloven we dat het toegankelijk moet zijn voor alle organisaties. Technologie mag geen privilege zijn.',
   'This field of possibilities is virtually infinite. At Synoûs, we believe it should be accessible to all organisations. Technology should not be a privilege.')
-t('abt.quote',
-  '"L\'automatisation ne remplace pas les humains — elle les libère pour faire ce qu\'ils font le mieux : créer, décider, construire."',
-  '"Automatisering vervangt mensen niet — het bevrijdt hen om te doen wat zij het beste doen: creëren, beslissen, bouwen."',
-  '"Automation doesn\'t replace people — it frees them to do what they do best: create, decide, build."')
-t('abt.cite',
-  '— Geoffrey Fontaine, fondateur de Synoûs',
-  '— Geoffrey Fontaine, oprichter van Synoûs',
-  '— Geoffrey Fontaine, founder of Synoûs')
-t('founder.role',
-  'Fondateur — Synoûs',
-  'Oprichter — Synoûs',
-  'Founder — Synoûs')
-t('p1.title',
-  'Comprendre avant de coder',
-  'Begrijpen vóór coderen',
-  'Understand before coding')
-t('p1.text',
-  'Avant toute ligne de code, on analyse votre activité, vos blocages et vos objectifs. Gratuit, sans engagement, sans jargon.',
-  'Vóór een regel code: analyse van uw activiteit, knelpunten en doelstellingen. Gratis, zonder verbintenis, zonder jargon.',
-  'Before any code: analysis of your activity, pain points and objectives. Free, no commitment, no jargon.')
-t('p2.title',
-  'Du sur-mesure, pas des templates',
-  'Op maat, geen templates',
-  'Custom-built, not templates')
-t('p2.text',
-  'Chaque solution est construite pour vous. Pas de thème générique. Ce que vous recevez correspond à vos besoins.',
-  'Elke oplossing wordt voor u gebouwd. Geen generiek thema. Wat u ontvangt stemt exact overeen met uw behoeften.',
-  'Every solution is built for you. No generic theme. What you receive fits your exact needs.')
+t("abt.quote", "« On perd un temps fou sur des tâches qu'on fait à la main, juste parce qu'on les a toujours faites comme ça. »",
+  "“We verliezen ontzettend veel tijd met taken die we met de hand doen, gewoon omdat we ze altijd zo gedaan hebben.”",
+  "“We waste a ridiculous amount of time on tasks we do by hand, just because we've always done them that way.”")
+t("abt.cite", "Geoffrey Fontaine",
+  "Geoffrey Fontaine",
+  "Geoffrey Fontaine")
+t("founder.role", "Fondateur de Synoûs",
+  "Oprichter van Synoûs",
+  "Founder of Synoûs")
+t("p1.title", "D'abord comprendre votre métier",
+  "Eerst uw vak begrijpen",
+  "First, understanding your trade")
+t("p1.text", "On commence par une demi-heure de discussion sur votre activité et sur ce qui vous bloque. C'est gratuit, et je parle français, pas informaticien.",
+  "We beginnen met een halfuur gesprek over uw zaak en over wat u tegenhoudt. Dat is gratis, en ik spreek gewone taal, geen computertaal.",
+  "We start with half an hour talking about your business and what's holding you back. It's free, and I speak plain English, not IT.")
+t("p2.title", "Un site construit pour vous",
+  "Een website die voor u gebouwd is",
+  "A website built for you")
+t("p2.text", "Je ne pars pas d'un thème acheté en ligne dont on change les couleurs. Je construis le site autour de votre métier, et je suis exigeant sur les détails, quitte à y passer beaucoup de temps.",
+  "Ik vertrek niet van een online gekocht thema waarvan alleen de kleuren veranderen. Ik bouw de website rond uw vak, en ik ben veeleisend op de details, ook als dat veel tijd kost.",
+  "I don't start from a theme bought online and just change the colours. I build the website around your trade, and I'm demanding about the details, even if it takes a lot of time.")
 t('w1.t',
   'On commence par comprendre',
   'We beginnen met begrijpen',
@@ -321,18 +302,15 @@ t('tools.sub',
   'Des solutions éprouvées, adaptées à la taille de votre structure.',
   'Bewezen oplossingen, aangepast aan uw organisatie.',
   'Proven solutions, adapted to the size of your organisation.')
-t('guar.title',
-  'Notre engagement qualité',
-  'Onze kwaliteitsgarantie',
-  'Our quality commitment')
-t('guar.text',
-  "Si le rendu intermédiaire ne vous convient pas, on recommence sans frais supplémentaires. Pas de petit caractère, pas de clause d'exception.",
-  'Als de tussentijdse oplevering u niet bevalt, doen we het opnieuw zonder extra kosten. Geen kleine lettertjes, geen uitzonderingen.',
-  "If the interim deliverable doesn't meet your expectations, we redo it at no extra cost. No fine print, no exception clause.")
-t('guar.badge',
-  'Satisfaction garantie ou on recommence',
-  'Tevredenheid gegarandeerd of we doen het opnieuw',
-  'Satisfaction guaranteed or we redo it')
+t("guar.title", "Et si le résultat ne vous plaît pas ?",
+  "En als het resultaat u niet bevalt?",
+  "And if you don't like the result?")
+t("guar.text", "Si la version que je vous montre en cours de route ne vous convient pas, je la refais, sans frais supplémentaires.",
+  "Als de versie die ik u onderweg toon u niet bevalt, maak ik ze opnieuw, zonder extra kosten.",
+  "If the version I show you along the way isn't right for you, I redo it at no extra cost.")
+t("guar.badge", "Je refais si ça ne vous plaît pas",
+  "Bevalt het niet, dan maak ik het opnieuw",
+  "Not happy? I redo it")
 t('faq.label',
   'Questions fréquentes',
   'Veelgestelde vragen',
@@ -369,18 +347,15 @@ t('faq.5a',
   'Oui. On accompagne le lancement, on forme si besoin et on reste joignables. Des contrats de maintenance sont disponibles.',
   'Ja. We begeleiden de lancering, leiden op indien nodig en blijven bereikbaar. Onderhoudscontracten beschikbaar.',
   'Yes. We support the launch, train users where needed and remain reachable. Maintenance contracts available.')
-t('ct.title',
-  'Parlons de votre projet',
-  'Laten we praten over uw project',
-  "Let's talk about your project")
-t('ct.sub',
-  "Un diagnostic gratuit, c'est 30 minutes ensemble. Aucun engagement, aucune pression.",
-  'Een gratis diagnose is 30 minuten samen. Geen verbintenis, geen commerciële druk.',
-  'A free assessment is 30 minutes together. No commitment, no sales pressure.')
-t('ct.direct',
-  'Ou contactez-nous directement',
-  'Of neem rechtstreeks contact op',
-  'Or contact us directly')
+t("ct.title", "Vous avez un projet en tête ?",
+  "Hebt u een project in gedachten?",
+  "Got a project in mind?")
+t("ct.sub", "Le diagnostic est gratuit et dure une demi-heure. On regarde où vous en êtes et ce qui vaut la peine d'être fait. Vous n'êtes engagé à rien.",
+  "De diagnose is gratis en duurt een halfuur. We bekijken waar u staat en wat de moeite waard is om aan te pakken. U zit nergens aan vast.",
+  "The assessment is free and takes half an hour. We look at where you stand and what's worth doing. You're not committed to anything.")
+t("ct.direct", "Ou contactez-moi directement",
+  "Of neem rechtstreeks contact met me op",
+  "Or contact me directly")
 t('ct.cal',
   'Réserver un créneau',
   'Een tijdslot reserveren',
@@ -425,10 +400,9 @@ t('trust.3',
   'Satisfaction garantie ou on recommence',
   'Tevredenheid gegarandeerd of we doen het opnieuw',
   'Satisfaction guaranteed or we redo it')
-t('c1.sector',
-  'Grande Entreprise · IT & IA',
-  'Groot bedrijf · IT & AI',
-  'Large Enterprise · IT & AI')
+t("c1.sector", "Grande entreprise · informatique et IA",
+  "Groot bedrijf · IT en AI",
+  "Large company · IT and AI")
 t('c1.loc',
   'États-Unis · Source : IBM Think, 2024',
   'VS · Bron: IBM Think, 2024',
@@ -453,10 +427,9 @@ t('c1.r3',
   'Support IT : concept → lancement en < 100 jours',
   'IT-support: concept → lancering in < 100 dagen',
   'IT support: concept to launch in under 100 days')
-t('c2.sector',
-  'PME · Commerce & Distribution',
-  'Kmo · Handel & Distributie',
-  'SME · Retail & Commerce')
+t("c2.sector", "PME · commerce et distribution",
+  "Kmo · handel en distributie",
+  "SME · retail and distribution")
 t('c2.co',
   'Chic & Simple (France)',
   'Chic & Simple (Frankrijk)',
@@ -517,10 +490,9 @@ t('c3.r3',
   'Charge mentale managériale réduite',
   'Mentale belasting van managers verminderd',
   'Manager mental load significantly reduced')
-t('c4.sector',
-  'PME · Logistique & Distribution',
-  'Kmo · Logistiek & Distributie',
-  'SME · Logistics & Distribution')
+t("c4.sector", "PME · logistique et distribution",
+  "Kmo · logistiek en distributie",
+  "SME · logistics and distribution")
 t('c4.co',
   'Speed Logistics Egypt',
   'Speed Logistics Egypt',
@@ -541,10 +513,9 @@ t('c4.r1',
   '−25% de travail admin pour les équipes terrain',
   '−25% administratief werk voor terreinteams',
   '−25% admin work for field teams')
-t('c4.r2',
-  '0 lead perdu grâce aux relances automatiques',
-  '0 verloren leads dankzij automatische herinneringen',
-  '0 lost leads thanks to automated follow-ups')
+t("c4.r2", "Plus aucun prospect oublié grâce aux relances automatiques",
+  "Geen enkele vergeten prospect meer dankzij automatische herinneringen",
+  "No more forgotten prospects thanks to automatic follow-ups")
 t('c4.r3',
   'Visibilité totale sur le pipeline',
   'Volledige pijplijnzichtbaarheid voor het management',
@@ -581,10 +552,9 @@ t('c5.r3',
   "+20% d'achats répétés",
   '+20% herhaalaankopen',
   '+20% repeat purchases through automated campaigns')
-t('c6.sector',
-  'Grande Entreprise · Médias & Pub',
-  'Groot bedrijf · Media & Reclame',
-  'Large Enterprise · Media & Advertising')
+t("c6.sector", "Grande entreprise · médias et publicité",
+  "Groot bedrijf · media en reclame",
+  "Large company · media and advertising")
 t('c6.co',
   'Client Salesforce Marketing Cloud',
   'Salesforce Marketing Cloud klant',

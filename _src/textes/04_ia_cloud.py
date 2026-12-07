@@ -5,12 +5,12 @@
 t("meta.ia.title", "Automatisation IA, CRM et assistants Claude — Synoûs",
   "AI-automatisering, CRM en Claude-assistenten — Synoûs",
   "AI automation, CRM and Claude assistants — Synoûs")
-t("meta.ia.desc", "Automatisations IA, CRM sur-mesure, assistants formés sur vos données et tableaux de bord pour les indépendants et PME. Service en préparation : parlez-nous de votre projet.",
-  "AI-automatiseringen, CRM op maat, assistenten getraind op uw gegevens en dashboards voor zelfstandigen en kmo's. Dienst in voorbereiding: vertel ons over uw project.",
-  "AI automations, custom CRM, assistants trained on your data and dashboards for freelancers and SMEs. Service in preparation: tell us about your project.")
-t("ia.h1", "Des outils et agents <em>intelligents et connectés</em>",
-  "Slimme en <em>verbonden tools en agents</em>",
-  "Smart, <em>connected tools and agents</em>")
+t("meta.ia.desc", "Automatisations IA, CRM, assistants IA configurés avec vos documents et tableaux de bord, pour les indépendants et les PME. Service en préparation : parlez-moi de votre projet.",
+  "AI-automatiseringen, CRM, AI-assistenten ingesteld met uw documenten en dashboards, voor zelfstandigen en kmo's. Dienst in voorbereiding: vertel me over uw project.",
+  "AI automations, CRM, AI assistants configured with your documents, and dashboards for freelancers and SMEs. Service in preparation: tell me about your project.")
+t("ia.h1", "Les tâches répétitives, une machine peut les faire à votre place",
+  "Repetitieve taken kan een machine voor u doen",
+  "A machine can do the repetitive tasks for you")
 t("ia.sub", "Éliminez les tâches répétitives, centralisez vos clients et laissez l'IA travailler pour vous, 24h/24. Votre équipe se concentre sur ce qui a vraiment de la valeur.",
   "Schrap repetitieve taken, centraliseer uw klanten en laat AI 24/7 voor u werken. Uw team focust op wat echt waarde heeft.",
   "Remove repetitive tasks, centralise your customers and let AI work for you around the clock. Your team focuses on what truly matters.")
@@ -18,10 +18,14 @@ t("ia.soon", "<strong>Ce pôle est en préparation.</strong> Vous avez déjà un
   "<strong>Deze dienst is in voorbereiding.</strong> Hebt u al een idee of een behoefte? Vertel het ons nu: uw feedback helpt ons de juiste tools te bouwen, en u behoort tot de eersten die we begeleiden.",
   "<strong>This service is in preparation.</strong> Already have an idea or a need? Tell us now: your feedback helps us build the right tools, and you'll be among the first we work with.")
 t("ia.cta2", "Voir ce que ça change", "Bekijk wat het verandert", "See what it changes")
-t("ia.s.title", "Quatre leviers pour gagner du temps", "Vier hefbomen om tijd te winnen", "Four levers to save time")
+t("ia.s.title", "Ce que Synoûs va proposer",
+  "Wat Synoûs zal aanbieden",
+  "What Synoûs will offer")
 
 t("ia.ex.label", "Concrètement", "Concreet", "In practice")
-t("ia.ex.title", "Ce qu'on peut automatiser chez vous", "Wat we bij u kunnen automatiseren", "What we can automate for you")
+t("ia.ex.title", "Quelques exemples de ce qui s'automatise",
+  "Enkele voorbeelden van wat te automatiseren valt",
+  "A few examples of what can be automated")
 t("ia.ex.sub", "Quelques tâches qui prennent des heures chaque semaine, et qu'un bon système fait tout seul.",
   "Enkele taken die elke week uren kosten, en die een goed systeem vanzelf doet.",
   "A few tasks that take hours every week, and that a good system handles on its own.")
@@ -65,7 +69,9 @@ t("ia.e9.d", "Un assistant Claude qui connaît vos procédures, vos tarifs et vo
 t("cases.note", "Ces chiffres et ces exemples sont publics et cités avec leur source. Ce ne sont pas des clients de Synoûs.",
   "Deze cijfers en voorbeelden zijn openbaar en worden met hun bron vermeld. Het zijn geen klanten van Synoûs.",
   "These figures and examples are public and cited with their source. They are not Synoûs clients.")
-t("ia.next.t", "Et votre entreprise ?", "En uw bedrijf?", "What about your business?")
+t("ia.next.t", "Et chez vous ?",
+  "En bij u?",
+  "And in your business?")
 t("ia.next.d", "Décrivez-nous la tâche qui vous prend le plus de temps. On vous dit franchement si on peut l'automatiser, et comment.",
   "Beschrijf de taak die u de meeste tijd kost. We zeggen u eerlijk of we ze kunnen automatiseren, en hoe.",
   "Tell us the task that takes up most of your time. We'll tell you honestly whether we can automate it, and how.")
@@ -83,20 +89,20 @@ t("ia.f3a", "C'est une priorité. Chaque outil est choisi pour sa sécurité, le
   "Dat is een prioriteit. Elke tool wordt gekozen op veiligheid, toegang blijft beperkt tot het strikt noodzakelijke en uw gegevens blijven van u, conform de AVG.",
   "It's a priority. Each tool is chosen for its security, access is limited to what's strictly necessary and your data stays yours, in line with the GDPR.")
 t("ia.cta.title", "Une tâche vous prend trop de temps ?", "Kost een taak u te veel tijd?", "Is a task taking too much of your time?")
-t("ia.cta.sub", "Décrivez-la-nous. On vous dit franchement si on peut l'automatiser, et comment.",
-  "Beschrijf ze. We zeggen u eerlijk of we ze kunnen automatiseren, en hoe.",
-  "Tell us about it. We'll tell you honestly whether we can automate it, and how.")
+t("ia.cta.sub", "Décrivez-la-moi. Je vous dirai franchement si ça vaut la peine de l'automatiser, et comment je m'y prendrais.",
+  "Beschrijf ze me. Ik zeg u eerlijk of het de moeite loont om ze te automatiseren, en hoe ik het zou aanpakken.",
+  "Describe it to me. I'll tell you honestly whether it's worth automating, and how I'd go about it.")
 
 # ════════════ CLOUD & DONNÉES ════════════
 t("meta.cloud.title", "Cloud, sauvegardes et sécurité des données — Synoûs",
   "Cloud, back-ups en gegevensbeveiliging — Synoûs",
   "Cloud, backups and data security — Synoûs")
-t("meta.cloud.desc", "Migration vers le cloud, sauvegardes automatiques, accès sécurisés et applications en ligne pour les entreprises. Service en préparation : parlons de votre projet.",
-  "Migratie naar de cloud, automatische back-ups, veilige toegang en online toepassingen voor bedrijven. Dienst in voorbereiding: laten we over uw project praten.",
-  "Cloud migration, automatic backups, secure access and online applications for businesses. Service in preparation: let's talk about your project.")
-t("cloud.h1", "Une infrastructure cloud <em>taillée pour votre activité</em>",
-  "Een cloudinfrastructuur <em>op maat van uw activiteit</em>",
-  "A cloud infrastructure <em>tailored to your business</em>")
+t("meta.cloud.desc", "Migration vers le cloud, sauvegardes automatiques, accès sécurisés et logiciels en ligne pour les entreprises. Service en préparation : parlez-moi de votre projet.",
+  "Migratie naar de cloud, automatische back-ups, beveiligde toegang en online software voor bedrijven. Dienst in voorbereiding: vertel me over uw project.",
+  "Cloud migration, automatic backups, secure access and online software for businesses. Service in preparation: tell me about your project.")
+t("cloud.h1", "Vos fichiers à l'abri, et accessibles de partout",
+  "Uw bestanden veilig, en overal bereikbaar",
+  "Your files safe, and reachable from anywhere")
 t("cloud.sub", "Vos fichiers et vos données accessibles partout, sauvegardés automatiquement et protégés. Vous gardez la main, sans dépendre d'un seul ordinateur.",
   "Uw bestanden en gegevens overal toegankelijk, automatisch geback-upt en beveiligd. U houdt de controle, zonder af te hangen van één computer.",
   "Your files and data available anywhere, automatically backed up and protected. You stay in control, without relying on a single computer.")
@@ -104,7 +110,9 @@ t("cloud.soon", "<strong>Ce pôle est en préparation.</strong> Vous avez un pro
   "<strong>Deze dienst is in voorbereiding.</strong> Hebt u een project rond migratie, back-up of een online toepassing? Laten we praten: u behoort tot de eersten die we begeleiden.",
   "<strong>This service is in preparation.</strong> Planning a migration, a backup strategy or an online application? Let's talk: you'll be among the first we work with.")
 t("cloud.cta2", "Ce que nous préparons", "Waar we aan werken", "What we're preparing")
-t("cloud.s.title", "Vos données, <em>sous contrôle</em>", "Uw gegevens, <em>onder controle</em>", "Your data, <em>under control</em>")
+t("cloud.s.title", "Ce qui est prévu",
+  "Wat er gepland is",
+  "What's planned")
 t("cloud.c1.t", "Migration vers le cloud", "Migratie naar de cloud", "Cloud migration")
 t("cloud.c1.d", "Vos fichiers, e-mails et outils passent dans le cloud, sans perte et sans interrompre votre activité.",
   "Uw bestanden, e-mails en tools verhuizen naar de cloud, zonder verlies en zonder uw activiteit te onderbreken.",
@@ -123,12 +131,16 @@ t("cloud.c3.t1", "Droits d'accès", "Toegangsrechten", "Access rights")
 t("cloud.c4.d", "Un outil métier sur-mesure, accessible depuis un simple navigateur, pour vous et votre équipe. Hébergement sécurisé, accès partout.",
   "Een bedrijfstool op maat, bereikbaar via een gewone browser, voor u en uw team. Beveiligde hosting, overal toegang.",
   "A custom business tool, accessible from any browser, for you and your team. Secure hosting, access anywhere.")
-t("cloud.c5.t", "Données centralisées", "Gecentraliseerde gegevens", "Centralised data")
+t("cloud.c5.t", "Tout au même endroit",
+  "Alles op één plek",
+  "Everything in one place")
 t("cloud.c5.d", "Une source unique de vérité : clients, ventes, stock. Fini les versions différentes du même fichier.",
   "Eén betrouwbare bron: klanten, verkoop, voorraad. Gedaan met verschillende versies van hetzelfde bestand.",
   "A single source of truth: customers, sales, stock. No more different versions of the same file.")
 t("cloud.c5.t1", "Tableaux de bord", "Dashboards", "Dashboards")
-t("cloud.c6.t", "Sécurité &amp; RGPD", "Beveiliging &amp; AVG", "Security &amp; GDPR")
+t("cloud.c6.t", "Sécurité et RGPD",
+  "Beveiliging en GDPR",
+  "Security and GDPR")
 t("cloud.c6.d", "Hébergement en Europe, accès tracés, bonnes pratiques : vos obligations simplifiées.",
   "Hosting in Europa, gelogde toegang, goede praktijken: uw verplichtingen vereenvoudigd.",
   "Hosting in Europe, logged access, best practices: your obligations made simple.")
@@ -164,7 +176,9 @@ t("cloud.q6.d", "… trouvez-vous l'information en moins d'une minute ?",
   "… vindt u de informatie dan in minder dan een minuut?",
   "… can you find the information in under a minute?")
 
-t("cloud.case.title", "Une source unique de données, <em>concrètement</em>", "Eén gegevensbron, <em>concreet</em>", "A single source of data, <em>in practice</em>")
+t("cloud.case.title", "Un exemple : tout centraliser au même endroit",
+  "Een voorbeeld: alles op één plek samenbrengen",
+  "An example: bringing everything into one place")
 t("cloud.case.sub", "Quand toutes les données sont au même endroit, les équipes arrêtent de chercher et commencent à décider.",
   "Wanneer alle gegevens op één plek staan, stoppen teams met zoeken en beginnen ze te beslissen.",
   "When all the data lives in one place, teams stop searching and start deciding.")
@@ -179,20 +193,20 @@ t("cloud.f2a", "Non. On commence par ce qui vous protège le plus (souvent les s
   "Nee. We beginnen met wat u het best beschermt (vaak de back-ups) en gaan dan stap voor stap verder, zonder uw activiteit te onderbreken.",
   "No. We start with what protects you most (often backups), then move step by step, without interrupting your business.")
 t("cloud.cta.title", "Vos données sont-elles vraiment à l'abri ?", "Zijn uw gegevens echt veilig?", "Is your data really safe?")
-t("cloud.cta.sub", "Un diagnostic gratuit de 30 minutes pour faire le point, sans jargon et sans engagement.",
-  "Een gratis diagnose van 30 minuten om de balans op te maken, zonder jargon en vrijblijvend.",
-  "A free 30-minute assessment to take stock, jargon-free and with no commitment.")
+t("cloud.cta.sub", "En une demi-heure, on fait le point sur ce que vous avez et sur ce qui risque de se perdre. C'est gratuit, et sans jargon.",
+  "In een halfuur overlopen we wat u hebt en wat er verloren kan gaan. Het is gratis, en zonder vakjargon.",
+  "In half an hour, we go over what you have and what's at risk of being lost. It's free, and jargon-free.")
 
 # ═══ Pages IA et cloud condensées (26/11) ═══
-t("ia.sub2", "Moins de tâches répétitives, plus de temps pour votre métier. L'IA travaille pour vous, 24 h/24.",
-  "Minder repetitieve taken, meer tijd voor uw vak. AI werkt voor u, 24 uur op 24.",
-  "Fewer repetitive tasks, more time for your craft. AI works for you, around the clock.")
-t("ia.soon2", "<strong>En préparation.</strong> Un besoin dès maintenant ? Parlez-nous-en : vous ferez partie des premiers accompagnés.",
-  "<strong>In voorbereiding.</strong> Nu al een behoefte? Laat het ons weten: u behoort tot de eersten die we begeleiden.",
-  "<strong>In preparation.</strong> Have a need already? Tell us: you'll be among the first we work with.")
-t("cloud.sub2", "Vos fichiers et vos données accessibles partout, sauvegardés et protégés.",
-  "Uw bestanden en gegevens overal toegankelijk, geback-upt en beveiligd.",
-  "Your files and data available anywhere, backed up and protected.")
-t("cloud.soon2", "<strong>En préparation.</strong> Un projet de migration ou de sauvegarde ? Parlons-en : vous ferez partie des premiers accompagnés.",
-  "<strong>In voorbereiding.</strong> Een migratie- of back-upproject? Laten we praten: u behoort tot de eersten die we begeleiden.",
-  "<strong>In preparation.</strong> A migration or backup project? Let's talk: you'll be among the first we work with.")
+t("ia.sub2", "Dans beaucoup d'entreprises, on passe encore des heures à recopier, relancer et trier, parce qu'on a toujours fait comme ça. Une bonne partie de ce travail peut tourner toute seule.",
+  "In veel bedrijven gaan nog uren op aan overtypen, herinneren en sorteren, omdat het altijd zo gedaan is. Een groot deel van dat werk kan vanzelf lopen.",
+  "In many businesses, people still spend hours retyping, chasing and sorting, because that's how it's always been done. A good part of that work can run on its own.")
+t("ia.soon2", "<strong>Ce service n'est pas encore ouvert</strong>, je le prépare. Si vous avez déjà une tâche en tête, parlez-m'en : vous serez parmi les premiers.",
+  "<strong>Deze dienst is nog niet beschikbaar</strong>, ik bereid hem voor. Hebt u al een taak in gedachten? Vertel het me, dan bent u bij de eersten.",
+  "<strong>This service isn't open yet</strong>, I'm preparing it. If you already have a task in mind, tell me about it: you'll be among the first.")
+t("cloud.sub2", "Un disque dur qui lâche ou un ordinateur volé, ça arrive. Le but, c'est que ça ne vous fasse perdre aucun fichier.",
+  "Een harde schijf die het begeeft of een gestolen computer: het gebeurt. Het doel is dat u daarbij geen enkel bestand verliest.",
+  "A hard drive that dies or a stolen computer: it happens. The aim is that you don't lose a single file when it does.")
+t("cloud.soon2", "<strong>Ce service n'est pas encore ouvert</strong>, je le prépare. Si vous avez un projet de sauvegarde ou de migration, parlez-m'en : vous serez parmi les premiers.",
+  "<strong>Deze dienst is nog niet beschikbaar</strong>, ik bereid hem voor. Hebt u een back-up- of migratieproject? Vertel het me, dan bent u bij de eersten.",
+  "<strong>This service isn't open yet</strong>, I'm preparing it. If you have a backup or migration project, tell me about it: you'll be among the first.")
