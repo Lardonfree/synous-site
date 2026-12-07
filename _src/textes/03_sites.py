@@ -161,9 +161,9 @@ t("sites.f4a", "Oui. Je garde ce qui marche, je refais le reste, et vous voyez l
   "Ja. Ik houd wat werkt, vernieuw de rest, en u ziet de nieuwe versie voor u iets beslist.",
   "Yes. I keep what works, redo the rest, and you see the new version before deciding anything.")
 t("sites.f5q", "Comment se passent les modifications ?", "Hoe gaan aanpassingen in hun werk?", "How do changes work?")
-t("sites.f5a", "Vous m'envoyez un message sur WhatsApp ou un e-mail, et je m'en occupe.",
-  "U stuurt me een bericht via WhatsApp of een e-mail, en ik zorg ervoor.",
-  "You send me a WhatsApp message or an email, and I take care of it.")
+t("sites.f5a", "Vous m'envoyez un message sur WhatsApp ou un e-mail, et je m'en occupe. Une petite modification, comme un horaire ou une photo à changer, est faite sous 48 h.",
+  "U stuurt me een bericht via WhatsApp of een e-mail, en ik zorg ervoor. Een kleine aanpassing, zoals andere openingsuren of een nieuwe foto, is binnen 48 uur gebeurd.",
+  "You send me a WhatsApp message or an email, and I take care of it. A small change, like new opening hours or a different photo, is done within 48 hours.")
 t("sites.f6q", "Vous travaillez à distance ?", "Werkt u op afstand?", "Do you work remotely?")
 t("sites.f6a", "Oui, partout en Belgique, en France et au Luxembourg : par téléphone, en visio ou sur WhatsApp. Si vous préférez qu'on se voie, c'est possible aussi.",
   "Ja, overal in België, Frankrijk en Luxemburg: telefonisch, via videocall of WhatsApp. Ziet u elkaar liever in het echt, dan kan dat ook.",

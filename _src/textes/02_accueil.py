@@ -224,6 +224,10 @@ t("eng.1d", "pour voir votre site avant de décider",
   "to see your website before you decide")
 t("eng.2n", "2 à 4", "2–4", "2–4")
 t("eng.2d", "semaines pour la mise en ligne", "weken tot de lancering", "weeks to go live")
+t("eng.3n", "48 h", "48 u", "48 h")
+t("eng.3d", "pour une petite modification de votre site",
+  "voor een kleine aanpassing aan uw website",
+  "for a small change to your website")
 t("eng.4n", "3", "3", "3")
 t("eng.4d", "langues : français, néerlandais, anglais", "talen: Frans, Nederlands, Engels", "languages: French, Dutch, English")
 
